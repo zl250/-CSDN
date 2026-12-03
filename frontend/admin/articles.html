@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- 姓名：张雪  学号：XXX  日期：2026-12-03  页面：后台文章管理 -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="张雪的CSDN管理后台 - 文章管理">
+  <title>文章管理 - 张雪的CSDN 管理后台</title>
+  <link rel="stylesheet" href="/css/zhangxue.css">
+</head>
+
+<body class="zx-admin-body">
+  <div class="zx-admin-layout">
+    <aside class="zx-admin-side">
+      <div class="zx-admin-logo">
+        <span class="zx-logo-badge" style="width:30px;height:30px;font-size:13px">ZX</span>
+        <span>管理后台</span>
+      </div>
+      <nav class="zx-admin-menu">
+        <a class="zx-admin-menu-item" href="/admin/index.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-chart"></use></svg>
+          <span>仪表盘</span>
+        </a>
+        <a class="zx-admin-menu-item zx-active" href="/admin/articles.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-doc"></use></svg>
+          <span>文章管理</span>
+        </a>
+        <a class="zx-admin-menu-item" href="/admin/categories.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-folder"></use></svg>
+          <span>分类管理</span>
+        </a>
+        <a class="zx-admin-menu-item" href="/admin/users.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-users"></use></svg>
+          <span>用户管理</span>
+        </a>
+        <a class="zx-admin-menu-item" href="/index.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-home"></use></svg>
+          <span>返回前台</span>
+        </a>
+      </nav>
+      <div class="zx-admin-side-foot">张雪的CSDN · 管理后台<br>姓名：张雪 学号：XXX</div>
+    </aside>
+
+    <div class="zx-admin-main">
+      <div class="zx-admin-topbar">
+        <h1 class="zx-admin-topbar-title">文章管理</h1>
+        <div class="zx-admin-user" id="zxAdminUser"></div>
+      </div>
+
+      <div class="zx-admin-content">
+        <!-- 工具栏 -->
+        <div class="zx-toolbar">
+          <input class="zx-form-control" id="zxArticleKw" type="text" placeholder="搜索标题 / 摘要">
+          <select class="zx-form-control" id="zxArticleCategory">
+            <option value="">全部分类</option>
+          </select>
+          <select class="zx-form-control" id="zxArticleStatus">
+            <option value="">全部状态</option>
+            <option value="published">已发布</option>
+            <option value="draft">草稿</option>
+          </select>
+          <button class="zx-btn zx-btn-primary" id="zxArticleSearchBtn">
+            <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-search"></use></svg>
+            搜索
+          </button>
+          <button class="zx-btn zx-btn-ghost" id="zxArticleResetBtn">重置</button>
+          <span class="zx-toolbar-spacer"></span>
+          <button class="zx-btn zx-btn-primary" id="zxArticleAddBtn">
+            <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-plus"></use></svg>
+            新增文章
+          </button>
+        </div>
+
+        <div class="zx-table-wrap">
+          <table class="zx-table">
+            <thead>
+              <tr>
+                <th style="width:60px">ID</th>
+                <th>标题</th>
+                <th style="width:110px">分类</th>
+                <th style="width:100px">作者</th>
+                <th style="width:90px">状态</th>
+                <th style="width:80px">置顶</th>
+                <th style="width:90px">浏览量</th>
+                <th style="width:150px">创建时间</th>
+                <th style="width:130px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="zxArticleTbody">
+              <tr><td colspan="9" class="zx-text-center zx-text-muted" style="padding:40px">加载中...</td></tr>
+            </tbody>
+          </table>
+          <div id="zxArticlePager"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/zx-common.js"></script>
+  <script src="/js/admin/zx-admin-common.js"></script>
+  <script src="/js/admin/zx-admin-articles.js"></script>
+</body>
+
+</html>

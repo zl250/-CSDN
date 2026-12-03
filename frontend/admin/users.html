@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- 姓名：张雪  学号：XXX  日期：2026-12-03  页面：后台用户管理 -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="张雪的CSDN管理后台 - 用户管理">
+  <title>用户管理 - 张雪的CSDN 管理后台</title>
+  <link rel="stylesheet" href="/css/zhangxue.css">
+</head>
+
+<body class="zx-admin-body">
+  <div class="zx-admin-layout">
+    <aside class="zx-admin-side">
+      <div class="zx-admin-logo">
+        <span class="zx-logo-badge" style="width:30px;height:30px;font-size:13px">ZX</span>
+        <span>管理后台</span>
+      </div>
+      <nav class="zx-admin-menu">
+        <a class="zx-admin-menu-item" href="/admin/index.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-chart"></use></svg>
+          <span>仪表盘</span>
+        </a>
+        <a class="zx-admin-menu-item" href="/admin/articles.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-doc"></use></svg>
+          <span>文章管理</span>
+        </a>
+        <a class="zx-admin-menu-item" href="/admin/categories.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-folder"></use></svg>
+          <span>分类管理</span>
+        </a>
+        <a class="zx-admin-menu-item zx-active" href="/admin/users.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-users"></use></svg>
+          <span>用户管理</span>
+        </a>
+        <a class="zx-admin-menu-item" href="/index.html">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-home"></use></svg>
+          <span>返回前台</span>
+        </a>
+      </nav>
+      <div class="zx-admin-side-foot">张雪的CSDN · 管理后台<br>姓名：张雪 学号：XXX</div>
+    </aside>
+
+    <div class="zx-admin-main">
+      <div class="zx-admin-topbar">
+        <h1 class="zx-admin-topbar-title">用户管理</h1>
+        <div class="zx-admin-user" id="zxAdminUser"></div>
+      </div>
+
+      <div class="zx-admin-content">
+        <div class="zx-toolbar">
+          <input class="zx-form-control" id="zxUserKw" type="text" placeholder="搜索用户名 / 邮箱 / 昵称">
+          <button class="zx-btn zx-btn-primary" id="zxUserSearchBtn">
+            <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-search"></use></svg>
+            搜索
+          </button>
+          <button class="zx-btn zx-btn-ghost" id="zxUserResetBtn">重置</button>
+        </div>
+
+        <div class="zx-table-wrap">
+          <table class="zx-table">
+            <thead>
+              <tr>
+                <th style="width:60px">ID</th>
+                <th style="width:150px">用户名</th>
+                <th style="width:150px">昵称</th>
+                <th>邮箱</th>
+                <th style="width:100px">角色</th>
+                <th style="width:160px">注册时间</th>
+                <th style="width:100px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="zxUserTbody">
+              <tr><td colspan="7" class="zx-text-center zx-text-muted" style="padding:40px">加载中...</td></tr>
+            </tbody>
+          </table>
+          <div id="zxUserPager"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/zx-common.js"></script>
+  <script src="/js/admin/zx-admin-common.js"></script>
+  <script src="/js/admin/zx-admin-users.js"></script>
+</body>
+
+</html>
