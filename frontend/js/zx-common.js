@@ -335,7 +335,93 @@
     });
   }
 
-  /* ---------- 11. 左侧导航栏 ---------- */
+  /* ---------- 11. 浏览历史（localStorage） ---------- */
+  var ZX_HISTORY_KEY = 'zx_history_v1';
+
+  var zxHistory = {
+    list: function () {
+      try {
+        return JSON.parse(localStorage.getItem(ZX_HISTORY_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    },
+    save: function (item) {
+      if (!item || !item.zx_id) return;
+      var arr = zxHistory.list().filter(function (it) {
+        return Number(it.zx_id) !== Number(item.zx_id);
+      });
+      arr.unshift({
+        zx_id: item.zx_id,
+        zx_title: item.zx_title,
+        zx_cover: item.zx_cover || '',
+        zx_category_name: item.zx_category_name || '技术',
+        t: Date.now()
+      });
+      localStorage.setItem(ZX_HISTORY_KEY, JSON.stringify(arr.slice(0, 20)));
+    },
+    clear: function () {
+      localStorage.removeItem(ZX_HISTORY_KEY);
+    }
+  };
+
+  function zxHistoryTime(ts) {
+    var d = new Date(ts);
+    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function zxOpenHistory() {
+    var old = document.querySelector('.zx-history-mask');
+    if (old) old.parentNode.removeChild(old);
+
+    var list = zxHistory.list();
+    var body = list.length
+      ? list.map(function (it) {
+          var thumb = it.zx_cover
+            ? '<span class="zx-history-thumb" style="background-image:url(\'' + it.zx_cover + '\')"></span>'
+            : '<span class="zx-history-thumb"></span>';
+          return '<a class="zx-history-item" href="/detail.html?id=' + it.zx_id + '">' +
+            thumb +
+            '<span class="zx-history-info">' +
+            '<span class="zx-history-title">' + zxEscape(it.zx_title) + '</span>' +
+            '<span class="zx-history-meta">' + zxEscape(it.zx_category_name) + ' · ' + zxHistoryTime(it.t) + '</span>' +
+            '</span>' +
+            '</a>';
+        }).join('')
+      : '<div class="zx-history-empty">' + zxIcon('clock') + '<p>还没有浏览记录，先去看几篇文章吧</p></div>';
+
+    var mask = document.createElement('div');
+    mask.className = 'zx-history-mask';
+    mask.innerHTML =
+      '<div class="zx-history-dialog">' +
+      '<div class="zx-history-head">' +
+      '<strong>浏览历史</strong>' +
+      '<div class="zx-history-actions">' +
+      (list.length ? '<button class="zx-history-clear" id="zxHistoryClear">清空</button>' : '') +
+      '<button class="zx-history-close" id="zxHistoryClose" aria-label="关闭">' + zxIcon('close') + '</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="zx-history-list">' + body + '</div>' +
+      '</div>';
+
+    document.body.appendChild(mask);
+    mask.addEventListener('click', function (e) {
+      if (e.target === mask) mask.parentNode.removeChild(mask);
+    });
+    mask.querySelector('#zxHistoryClose').addEventListener('click', function () {
+      mask.parentNode.removeChild(mask);
+    });
+    var clearBtn = mask.querySelector('#zxHistoryClear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        zxHistory.clear();
+        zxOpenHistory();
+      });
+    }
+  }
+
+  /* ---------- 12. 左侧导航栏 ---------- */
   function zxMountSidenav() {
     var main = document.querySelector('main.zx-main');
     if (!main) return;
@@ -385,12 +471,33 @@
     }
     var mineNav = zxGroup('我的', mineItems);
 
+    function zxSoonItem(icon, label) {
+      return '<a href="javascript:;" class="zx-sidenav-item" data-zx-soon="' + label + '">' +
+        zxIcon(icon) + '<span>' + label + '</span></a>';
+    }
+
+    var serviceNav = zxGroup('服务', [
+      zxSoonItem('fire', '订阅'),
+      zxSoonItem('users', '关注'),
+      '<button class="zx-sidenav-item zx-sidenav-btn" id="zxHistoryBtn">' + zxIcon('clock') + '<span>浏览历史</span></button>',
+      zxSoonItem('heart', '会员中心')
+    ]);
+
+    var contactCard =
+      '<div class="zx-sidenav-contact">' +
+      '<div class="zx-sidenav-contact-title">联系我们</div>' +
+      '<div>工作时间：8:30 - 22:00</div>' +
+      '<div>客服邮箱：zhangxue@example.com</div>' +
+      '<div class="zx-sidenav-contact-links">' +
+      '<a href="/about.html">关于本站</a>' +
+      '<a href="/list.html">技术博客</a>' +
+      '<a href="https://gitee.com/zzzzhangxue/advanced-web-projects---csdn" target="_blank" rel="noopener">项目仓库</a>' +
+      '</div>' +
+      '</div>';
+
     var aside = document.createElement('aside');
     aside.className = 'zx-sidenav';
-    aside.innerHTML = contentNav + cateNav + mineNav +
-      '<div class="zx-sidenav-tip">' +
-      '<strong>张雪的CSDN</strong><br>记录前端、后端与 AI 的技术笔记，持续更新中。' +
-      '</div>';
+    aside.innerHTML = contentNav + cateNav + mineNav + serviceNav + contactCard;
 
     // 把原有内容整体包进右侧内容区，再与左侧导航组成两栏网格
     var content = document.createElement('div');
@@ -401,6 +508,18 @@
     container.appendChild(aside);
     container.appendChild(content);
     container.classList.add('zx-has-sidenav');
+
+    // 未开发功能给出明确提示，避免出现死链接
+    aside.querySelectorAll('[data-zx-soon]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        zxToast(el.getAttribute('data-zx-soon') + '功能开发中，敬请期待', 'info');
+      });
+    });
+    var historyBtn = aside.querySelector('#zxHistoryBtn');
+    if (historyBtn) {
+      historyBtn.addEventListener('click', zxOpenHistory);
+    }
   }
 
   /* ---------- 12. 需登录页面守卫 ---------- */
@@ -442,6 +561,7 @@
     coverStyle: zxCoverStyle,
     coverClassOf: zxCoverClassOf,
     avatar: zxAvatarHtml,
+    history: zxHistory,
     escape: zxEscape,
     history: { get: zxGetHistory, add: zxAddHistory, clear: zxClearHistory },
     requireLogin: zxRequireLogin,

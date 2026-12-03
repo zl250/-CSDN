@@ -39,6 +39,14 @@
         : '';
       document.getElementById('zxDetailBody').innerHTML = coverHtml + article.zx_content;
 
+      // 记录浏览历史（本地存储，最多 20 条）
+      ZX.history.save({
+        zx_id: article.zx_id,
+        zx_title: article.zx_title,
+        zx_cover: article.zx_cover,
+        zx_category_name: article.zx_category_name
+      });
+
       var author = article.zx_author_name || article.zx_author_username || '张雪';
       document.getElementById('zxDetailAuthor').textContent = author;
       document.getElementById('zxDetailAvatar').textContent = author.slice(0, 1).toUpperCase();

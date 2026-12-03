@@ -194,9 +194,11 @@ node server.js
 | 7 | JS | 分页渲染 | 列表页 / 搜索页 / 后台 | 点击页码 |
 | 8 | JS | 评论区加载与发表 | 详情页 | 点击发表 / 页面加载 |
 | 9 | JS | 弹窗表单（新增 / 编辑） | 后台 | 点击按钮 |
-| 10 | 动画 | transition 卡片悬停抬升与封面缩放 | 全站 | hover，0.25~0.4s ease |
-| 11 | 动画 | animation 指示点呼吸 / 骨架屏微光 / Toast 入场 | 首页 / 列表页 | 自动，1.4~1.5s infinite |
-| 12 | 动画 | Canvas 粒子背景（鼠标连线） | 首页轮播区 | requestAnimationFrame |
+| 10 | JS | 左侧导航栏注入 + 当前页高亮 | 全站前台页面 | 页面加载 / 点击 |
+| 11 | JS | 浏览历史（localStorage，最多 20 条）+ 弹窗查看与清空 | 详情页记录 / 侧栏查看 | 打开详情页 / 点击「浏览历史」 |
+| 12 | 动画 | transition 卡片悬停抬升与封面缩放 | 全站 | hover，0.25~0.4s ease |
+| 13 | 动画 | animation 指示点呼吸 / 骨架屏微光 / Toast 入场 | 首页 / 列表页 | 自动，1.4~1.5s infinite |
+| 14 | 动画 | Canvas 粒子背景（鼠标连线） | 首页轮播区 | requestAnimationFrame |
 
 ## 七、提示词记录、接口文档、数据库文档
 
