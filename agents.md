@@ -72,7 +72,7 @@
 - 使用 HTML5 DOCTYPE
 - 每个页面必须设置 viewport
 - 结构语义化：header、main、footer、nav、article、section、aside
-- 注释格式：`<!-- 姓名：张雪 学号：XXX 日期：2026-11-30 -->`
+- 注释格式：`<!-- 姓名：张雪 学号：24001010727 日期：2026-11-30 -->`
 
 ### CSS
 - 禁止使用 CDN 引入的 CSS 框架
@@ -80,14 +80,14 @@
 - 必须使用自定义 CSS
 - 动画使用 transition/animation，至少覆盖 2 种
 - 布局使用 Flex 或 Grid，禁止使用 float 布局
-- 注释格式：`/* 姓名：张雪 学号：XXX 日期：2026-11-30 */`
+- 注释格式：`/* 姓名：张雪 学号：24001010727 日期：2026-11-30 */`
 
 ### JavaScript
 - 禁止使用 jQuery、Vue、React 等框架
 - 使用原生 ES6+ 语法
 - 异步请求使用 fetch API
 - 状态保持使用 localStorage / sessionStorage
-- 注释格式：`// 姓名：张雪 学号：XXX 日期：2026-11-30`
+- 注释格式：`// 姓名：张雪 学号：24001010727 日期：2026-11-30`
 
 ### 后端 API
 - 使用 RESTful 风格
