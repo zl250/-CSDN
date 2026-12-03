@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- 姓名：张雪  学号：XXX  日期：2026-12-03  页面：登录页 -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="登录张雪的CSDN技术博客">
+  <title>登录 - 张雪的CSDN</title>
+  <link rel="stylesheet" href="/css/zhangxue.css">
+</head>
+
+<body>
+  <header class="zx-header" id="zxHeader">
+    <div class="zx-container zx-header-inner">
+      <a class="zx-logo" href="/index.html">
+        <span class="zx-logo-badge">ZX</span>
+        <span>张雪的CSDN</span>
+      </a>
+      <nav class="zx-nav">
+        <a class="zx-nav-link" href="/index.html">首页</a>
+        <a class="zx-nav-link" href="/list.html">技术专栏</a>
+        <a class="zx-nav-link" href="/about.html">关于</a>
+      </nav>
+      <div class="zx-header-search">
+        <input class="zx-search-input" id="zxHeaderSearchInput" type="text" placeholder="搜索文章 / 标签" autocomplete="off">
+        <button class="zx-search-btn" id="zxHeaderSearchBtn" aria-label="搜索">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-search"></use></svg>
+        </button>
+        <div class="zx-search-suggest" id="zxSearchSuggest"></div>
+      </div>
+      <div class="zx-header-actions" id="zxHeaderActions"></div>
+    </div>
+  </header>
+
+  <main class="zx-auth-wrapper">
+    <div class="zx-auth-card">
+      <h1 class="zx-auth-title">欢迎回来</h1>
+      <p class="zx-auth-sub">登录后可发表评论、管理个人资料</p>
+
+      <form id="zxLoginForm" novalidate>
+        <div class="zx-form-group">
+          <label class="zx-form-label" for="zxLoginUsername">用户名</label>
+          <input class="zx-form-control" id="zxLoginUsername" type="text" placeholder="请输入用户名" autocomplete="username">
+          <span class="zx-form-error" id="zxLoginUsernameErr"></span>
+        </div>
+
+        <div class="zx-form-group">
+          <label class="zx-form-label" for="zxLoginPassword">密码</label>
+          <input class="zx-form-control" id="zxLoginPassword" type="password" placeholder="请输入密码" autocomplete="current-password">
+          <span class="zx-form-error" id="zxLoginPasswordErr"></span>
+        </div>
+
+        <div class="zx-form-group">
+          <label class="zx-form-label" for="zxLoginCaptcha">图形验证码</label>
+          <div class="zx-captcha-row">
+            <input class="zx-form-control" id="zxLoginCaptcha" type="text" placeholder="输入右侧验证码" maxlength="4" autocomplete="off">
+            <canvas class="zx-captcha-canvas" id="zxCaptchaCanvas" title="点击刷新验证码"></canvas>
+          </div>
+          <span class="zx-form-error" id="zxLoginCaptchaErr"></span>
+        </div>
+
+        <button class="zx-btn zx-btn-primary zx-btn-block" type="submit" id="zxLoginSubmit">登 录</button>
+      </form>
+
+      <p class="zx-auth-footer">还没有账号？<a href="/register.html">立即注册</a></p>
+      <p class="zx-auth-footer zx-text-muted" style="font-size:12px">测试账号：admin / admin123</p>
+    </div>
+  </main>
+
+  <footer class="zx-footer">
+    <div class="zx-container">
+      <div class="zx-footer-bottom">
+        © 2026 张雪的CSDN · 高级网页设计I 三级项目 · 姓名：张雪 · 学号：XXX
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/zx-common.js"></script>
+  <script src="/js/pages/zx-login.js"></script>
+</body>
+
+</html>

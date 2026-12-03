@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- 姓名：张雪  学号：XXX  日期：2026-12-03  页面：个人中心 -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="张雪的CSDN个人中心">
+  <title>个人中心 - 张雪的CSDN</title>
+  <link rel="stylesheet" href="/css/zhangxue.css">
+</head>
+
+<body>
+  <header class="zx-header" id="zxHeader">
+    <div class="zx-container zx-header-inner">
+      <a class="zx-logo" href="/index.html">
+        <span class="zx-logo-badge">ZX</span>
+        <span>张雪的CSDN</span>
+      </a>
+      <nav class="zx-nav">
+        <a class="zx-nav-link" href="/index.html">首页</a>
+        <a class="zx-nav-link" href="/list.html">技术专栏</a>
+        <a class="zx-nav-link" href="/about.html">关于</a>
+      </nav>
+      <div class="zx-header-search">
+        <input class="zx-search-input" id="zxHeaderSearchInput" type="text" placeholder="搜索文章 / 标签" autocomplete="off">
+        <button class="zx-search-btn" id="zxHeaderSearchBtn" aria-label="搜索">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-search"></use></svg>
+        </button>
+        <div class="zx-search-suggest" id="zxSearchSuggest"></div>
+      </div>
+      <div class="zx-header-actions" id="zxHeaderActions"></div>
+    </div>
+  </header>
+
+  <main class="zx-main">
+    <div class="zx-container">
+      <nav class="zx-breadcrumb">
+        <a href="/index.html">首页</a>
+        <span class="zx-breadcrumb-sep">/</span>
+        <span>个人中心</span>
+      </nav>
+
+      <div class="zx-profile-layout">
+        <!-- 左侧资料卡 -->
+        <aside class="zx-card zx-profile-card">
+          <div class="zx-profile-avatar" id="zxProfileAvatar">Z</div>
+          <div class="zx-profile-name" id="zxProfileName">加载中...</div>
+          <div class="zx-profile-bio" id="zxProfileBio"></div>
+
+          <div class="zx-profile-stat">
+            <div class="zx-profile-stat-item">
+              <div class="zx-profile-stat-num" id="zxFavCount">0</div>
+              <div class="zx-profile-stat-label">收藏</div>
+            </div>
+            <div class="zx-profile-stat-item">
+              <div class="zx-profile-stat-num" id="zxRoleText">-</div>
+              <div class="zx-profile-stat-label">角色</div>
+            </div>
+            <div class="zx-profile-stat-item">
+              <div class="zx-profile-stat-num" id="zxJoinDays">0</div>
+              <div class="zx-profile-stat-label">天</div>
+            </div>
+          </div>
+
+          <div class="zx-profile-menu">
+            <button class="zx-profile-menu-item zx-active" data-panel="info" style="width:100%">
+              <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-user"></use></svg>
+              <span>基本资料</span>
+            </button>
+            <button class="zx-profile-menu-item" data-panel="fav" style="width:100%">
+              <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-heart"></use></svg>
+              <span>我的收藏</span>
+            </button>
+            <a class="zx-profile-menu-item" href="/admin/index.html" id="zxAdminEntry" style="display:none">
+              <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-chart"></use></svg>
+              <span>管理后台</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- 右侧内容 -->
+        <section class="zx-card">
+          <!-- 基本资料 -->
+          <div id="zxPanelInfo">
+            <div class="zx-card-head">
+              <h2 class="zx-card-title">基本资料</h2>
+            </div>
+            <div class="zx-card-body">
+              <form id="zxProfileForm" novalidate>
+                <div class="zx-form-group">
+                  <label class="zx-form-label" for="zxPfUsername">用户名（不可修改）</label>
+                  <input class="zx-form-control" id="zxPfUsername" type="text" disabled>
+                </div>
+                <div class="zx-form-row">
+                  <div class="zx-form-group">
+                    <label class="zx-form-label" for="zxPfNickname">昵称</label>
+                    <input class="zx-form-control" id="zxPfNickname" type="text" placeholder="请输入昵称">
+                    <span class="zx-form-error" id="zxPfNicknameErr"></span>
+                  </div>
+                  <div class="zx-form-group">
+                    <label class="zx-form-label" for="zxPfEmail">邮箱</label>
+                    <input class="zx-form-control" id="zxPfEmail" type="email" placeholder="请输入邮箱">
+                    <span class="zx-form-error" id="zxPfEmailErr"></span>
+                  </div>
+                </div>
+                <div class="zx-form-group">
+                  <label class="zx-form-label" for="zxPfBio">个人简介</label>
+                  <textarea class="zx-form-control" id="zxPfBio" rows="3" maxlength="200" placeholder="介绍一下自己吧"></textarea>
+                  <span class="zx-form-tip"><span id="zxPfBioCount">0</span>/200</span>
+                </div>
+                <button class="zx-btn zx-btn-primary" type="submit" id="zxPfSubmit">保存修改</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- 我的收藏 -->
+          <div id="zxPanelFav" class="zx-hidden">
+            <div class="zx-card-head">
+              <h2 class="zx-card-title">我的收藏</h2>
+              <span class="zx-text-muted" style="font-size:13px" id="zxFavTip"></span>
+            </div>
+            <div class="zx-article-list" id="zxFavList"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="zx-footer">
+    <div class="zx-container">
+      <div class="zx-footer-bottom">
+        © 2026 张雪的CSDN · 高级网页设计I 三级项目 · 姓名：张雪 · 学号：XXX
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/zx-common.js"></script>
+  <script src="/js/pages/zx-profile.js"></script>
+</body>
+
+</html>

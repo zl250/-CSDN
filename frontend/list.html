@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- 姓名：张雪  学号：XXX  日期：2026-12-03  页面：技术专栏列表页 -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="张雪的CSDN技术专栏 - 按分类浏览全部技术文章">
+  <title>技术专栏 - 张雪的CSDN</title>
+  <link rel="stylesheet" href="/css/zhangxue.css">
+</head>
+
+<body>
+  <header class="zx-header" id="zxHeader">
+    <div class="zx-container zx-header-inner">
+      <a class="zx-logo" href="/index.html">
+        <span class="zx-logo-badge">ZX</span>
+        <span>张雪的CSDN</span>
+      </a>
+      <nav class="zx-nav">
+        <a class="zx-nav-link" href="/index.html">首页</a>
+        <a class="zx-nav-link" href="/list.html">技术专栏</a>
+        <a class="zx-nav-link" href="/about.html">关于</a>
+      </nav>
+      <div class="zx-header-search">
+        <input class="zx-search-input" id="zxHeaderSearchInput" type="text" placeholder="搜索文章 / 标签" autocomplete="off">
+        <button class="zx-search-btn" id="zxHeaderSearchBtn" aria-label="搜索">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-search"></use></svg>
+        </button>
+        <div class="zx-search-suggest" id="zxSearchSuggest"></div>
+      </div>
+      <div class="zx-header-actions" id="zxHeaderActions"></div>
+    </div>
+  </header>
+
+  <main class="zx-main">
+    <div class="zx-container">
+      <!-- 面包屑 -->
+      <nav class="zx-breadcrumb">
+        <a href="/index.html">首页</a>
+        <span class="zx-breadcrumb-sep">/</span>
+        <span>技术专栏</span>
+        <span class="zx-breadcrumb-sep">/</span>
+        <span id="zxCateCrumb">全部文章</span>
+      </nav>
+
+      <!-- 分类筛选 -->
+      <nav class="zx-cate-bar" id="zxCateBar"></nav>
+
+      <div class="zx-layout">
+        <section class="zx-card">
+          <div class="zx-card-head">
+            <h2 class="zx-card-title" id="zxListTitle">全部文章</h2>
+            <div style="display:flex;gap:6px" id="zxSortGroup">
+              <button class="zx-btn zx-btn-sm zx-btn-primary" data-sort="new">最新</button>
+              <button class="zx-btn zx-btn-sm zx-btn-ghost" data-sort="hot">最热</button>
+            </div>
+          </div>
+          <div class="zx-article-list" id="zxListBox"></div>
+          <div class="zx-pagination" id="zxPagination"></div>
+        </section>
+
+        <aside class="zx-side">
+          <div class="zx-card zx-mb-20">
+            <div class="zx-card-head">
+              <h3 class="zx-card-title">热门文章</h3>
+            </div>
+            <div class="zx-card-body" id="zxHotList"></div>
+          </div>
+          <div class="zx-card">
+            <div class="zx-card-head">
+              <h3 class="zx-card-title">技术分类</h3>
+            </div>
+            <div class="zx-card-body">
+              <div class="zx-tech-list" id="zxTagCloud"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="zx-footer">
+    <div class="zx-container">
+      <div class="zx-footer-inner">
+        <div class="zx-footer-brand">
+          <a class="zx-logo" href="/index.html">
+            <span class="zx-logo-badge">ZX</span>
+            <span>张雪的CSDN</span>
+          </a>
+          <p>专注于前端开发、后端工程与人工智能技术分享的原创技术博客。所有内容均为学习实践产出。</p>
+        </div>
+        <div class="zx-footer-links">
+          <div class="zx-footer-col">
+            <h4>导航</h4>
+            <a href="/index.html">首页</a>
+            <a href="/list.html">技术专栏</a>
+            <a href="/search.html">搜索</a>
+          </div>
+          <div class="zx-footer-col">
+            <h4>账号</h4>
+            <a href="/login.html">登录</a>
+            <a href="/register.html">注册</a>
+            <a href="/profile.html">个人中心</a>
+          </div>
+          <div class="zx-footer-col">
+            <h4>其他</h4>
+            <a href="/about.html">关于本站</a>
+            <a href="/admin/index.html">管理后台</a>
+          </div>
+        </div>
+      </div>
+      <div class="zx-footer-bottom">
+        © 2026 张雪的CSDN · 高级网页设计I 三级项目 · 姓名：张雪 · 学号：XXX<br>
+        本项目为课程实践作品，采用 HTML5 + CSS3 + 原生 JavaScript + Node.js + MySQL 实现
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/zx-common.js"></script>
+  <script src="/js/pages/zx-list.js"></script>
+</body>
+
+</html>

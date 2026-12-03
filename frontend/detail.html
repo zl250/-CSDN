@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- 姓名：张雪  学号：XXX  日期：2026-12-03  页面：文章详情页 -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="张雪的CSDN技术文章详情">
+  <title>文章详情 - 张雪的CSDN</title>
+  <link rel="stylesheet" href="/css/zhangxue.css">
+</head>
+
+<body>
+  <header class="zx-header" id="zxHeader">
+    <div class="zx-container zx-header-inner">
+      <a class="zx-logo" href="/index.html">
+        <span class="zx-logo-badge">ZX</span>
+        <span>张雪的CSDN</span>
+      </a>
+      <nav class="zx-nav">
+        <a class="zx-nav-link" href="/index.html">首页</a>
+        <a class="zx-nav-link" href="/list.html">技术专栏</a>
+        <a class="zx-nav-link" href="/about.html">关于</a>
+      </nav>
+      <div class="zx-header-search">
+        <input class="zx-search-input" id="zxHeaderSearchInput" type="text" placeholder="搜索文章 / 标签" autocomplete="off">
+        <button class="zx-search-btn" id="zxHeaderSearchBtn" aria-label="搜索">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-search"></use></svg>
+        </button>
+        <div class="zx-search-suggest" id="zxSearchSuggest"></div>
+      </div>
+      <div class="zx-header-actions" id="zxHeaderActions"></div>
+    </div>
+  </header>
+
+  <main class="zx-main">
+    <div class="zx-container">
+      <nav class="zx-breadcrumb">
+        <a href="/index.html">首页</a>
+        <span class="zx-breadcrumb-sep">/</span>
+        <a href="/list.html">技术专栏</a>
+        <span class="zx-breadcrumb-sep">/</span>
+        <span id="zxDetailCrumb">文章详情</span>
+      </nav>
+
+      <div class="zx-layout">
+        <!-- 文章主体 -->
+        <article class="zx-card zx-fade-in">
+          <div class="zx-detail-head">
+            <h1 class="zx-detail-title" id="zxDetailTitle">加载中...</h1>
+            <div class="zx-detail-meta">
+              <span class="zx-author-block">
+                <span class="zx-avatar zx-avatar-sm" id="zxDetailAvatar">Z</span>
+                <span id="zxDetailAuthor">作者</span>
+              </span>
+              <span class="zx-meta-item">·</span>
+              <span class="zx-meta-item" id="zxDetailDate">2026-12-03</span>
+              <span class="zx-meta-item">·</span>
+              <span class="zx-meta-item" id="zxDetailViews">0 阅读</span>
+              <span class="zx-meta-item">·</span>
+              <span class="zx-meta-item" id="zxDetailCategory">分类</span>
+            </div>
+          </div>
+
+          <!-- AI 摘要 -->
+          <div class="zx-ai-card" id="zxAiCard">
+            <div class="zx-ai-card-head">
+              <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-sparkles"></use></svg>
+              <span>AI 智能摘要</span>
+              <span class="zx-ai-badge">大模型</span>
+              <button class="zx-btn zx-btn-sm zx-btn-ghost" id="zxAiBtn" style="margin-left:auto">生成摘要</button>
+            </div>
+            <div class="zx-ai-text" id="zxAiText">点击「生成摘要」，由大模型能力自动提炼本文核心要点，帮助快速阅读。</div>
+          </div>
+
+          <div class="zx-detail-body" id="zxDetailBody">
+            <p>正在加载文章内容...</p>
+          </div>
+
+          <!-- 文章操作区 -->
+          <div class="zx-card-body" style="display:flex;gap:10px;border-top:1px solid var(--zx-border)">
+            <button class="zx-btn zx-btn-ghost" id="zxFavBtn">
+              <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-heart"></use></svg>
+              <span id="zxFavText">收藏文章</span>
+            </button>
+            <a class="zx-btn zx-btn-ghost" href="/list.html">返回专栏</a>
+          </div>
+
+          <!-- 标签 -->
+          <div class="zx-card-body" style="border-top:1px solid var(--zx-border)">
+            <div class="zx-tech-list" id="zxDetailTags"></div>
+          </div>
+
+          <!-- 评论区 -->
+          <div class="zx-card-head" style="border-top:1px solid var(--zx-border)">
+            <h3 class="zx-card-title">评论 <span id="zxCommentCount" style="color:var(--zx-text-3);font-weight:400">(0)</span></h3>
+          </div>
+          <div class="zx-card-body">
+            <div class="zx-comment-form">
+              <div class="zx-avatar zx-avatar-sm" id="zxCommentAvatar">Z</div>
+              <textarea class="zx-comment-input" id="zxCommentInput" placeholder="写下你的看法..." maxlength="1000"></textarea>
+              <button class="zx-btn zx-btn-primary" id="zxCommentSubmit" style="align-self:flex-end">发表评论</button>
+            </div>
+            <div id="zxCommentList"></div>
+          </div>
+        </article>
+
+        <!-- 侧边栏 -->
+        <aside class="zx-side">
+          <div class="zx-card zx-mb-20">
+            <div class="zx-card-head">
+              <h3 class="zx-card-title">相关推荐</h3>
+            </div>
+            <div class="zx-card-body" id="zxRelatedList"></div>
+          </div>
+          <div class="zx-card">
+            <div class="zx-card-head">
+              <h3 class="zx-card-title">热门文章</h3>
+            </div>
+            <div class="zx-card-body" id="zxHotList"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="zx-footer">
+    <div class="zx-container">
+      <div class="zx-footer-inner">
+        <div class="zx-footer-brand">
+          <a class="zx-logo" href="/index.html">
+            <span class="zx-logo-badge">ZX</span>
+            <span>张雪的CSDN</span>
+          </a>
+          <p>专注于前端开发、后端工程与人工智能技术分享的原创技术博客。所有内容均为学习实践产出。</p>
+        </div>
+        <div class="zx-footer-links">
+          <div class="zx-footer-col">
+            <h4>导航</h4>
+            <a href="/index.html">首页</a>
+            <a href="/list.html">技术专栏</a>
+            <a href="/search.html">搜索</a>
+          </div>
+          <div class="zx-footer-col">
+            <h4>账号</h4>
+            <a href="/login.html">登录</a>
+            <a href="/register.html">注册</a>
+            <a href="/profile.html">个人中心</a>
+          </div>
+          <div class="zx-footer-col">
+            <h4>其他</h4>
+            <a href="/about.html">关于本站</a>
+            <a href="/admin/index.html">管理后台</a>
+          </div>
+        </div>
+      </div>
+      <div class="zx-footer-bottom">
+        © 2026 张雪的CSDN · 高级网页设计I 三级项目 · 姓名：张雪 · 学号：XXX<br>
+        本项目为课程实践作品，采用 HTML5 + CSS3 + 原生 JavaScript + Node.js + MySQL 实现
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/zx-common.js"></script>
+  <script src="/js/pages/zx-detail.js"></script>
+</body>
+
+</html>

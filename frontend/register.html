@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- 姓名：张雪  学号：XXX  日期：2026-12-03  页面：注册页 -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="注册张雪的CSDN账号">
+  <title>注册 - 张雪的CSDN</title>
+  <link rel="stylesheet" href="/css/zhangxue.css">
+</head>
+
+<body>
+  <header class="zx-header" id="zxHeader">
+    <div class="zx-container zx-header-inner">
+      <a class="zx-logo" href="/index.html">
+        <span class="zx-logo-badge">ZX</span>
+        <span>张雪的CSDN</span>
+      </a>
+      <nav class="zx-nav">
+        <a class="zx-nav-link" href="/index.html">首页</a>
+        <a class="zx-nav-link" href="/list.html">技术专栏</a>
+        <a class="zx-nav-link" href="/about.html">关于</a>
+      </nav>
+      <div class="zx-header-search">
+        <input class="zx-search-input" id="zxHeaderSearchInput" type="text" placeholder="搜索文章 / 标签" autocomplete="off">
+        <button class="zx-search-btn" id="zxHeaderSearchBtn" aria-label="搜索">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-search"></use></svg>
+        </button>
+        <div class="zx-search-suggest" id="zxSearchSuggest"></div>
+      </div>
+      <div class="zx-header-actions" id="zxHeaderActions"></div>
+    </div>
+  </header>
+
+  <main class="zx-auth-wrapper">
+    <div class="zx-auth-card" style="width:440px">
+      <h1 class="zx-auth-title">创建账号</h1>
+      <p class="zx-auth-sub">加入张雪的CSDN，一起交流技术</p>
+
+      <form id="zxRegisterForm" novalidate>
+        <div class="zx-form-row">
+          <div class="zx-form-group">
+            <label class="zx-form-label" for="zxRegUsername">用户名</label>
+            <input class="zx-form-control" id="zxRegUsername" type="text" placeholder="3-20 位字母数字" autocomplete="username">
+            <span class="zx-form-error" id="zxRegUsernameErr"></span>
+          </div>
+          <div class="zx-form-group">
+            <label class="zx-form-label" for="zxRegNickname">昵称</label>
+            <input class="zx-form-control" id="zxRegNickname" type="text" placeholder="选填，默认同用户名">
+            <span class="zx-form-error" id="zxRegNicknameErr"></span>
+          </div>
+        </div>
+
+        <div class="zx-form-group">
+          <label class="zx-form-label" for="zxRegEmail">邮箱</label>
+          <input class="zx-form-control" id="zxRegEmail" type="email" placeholder="example@mail.com" autocomplete="email">
+          <span class="zx-form-error" id="zxRegEmailErr"></span>
+        </div>
+
+        <div class="zx-form-group">
+          <label class="zx-form-label" for="zxRegPassword">密码</label>
+          <input class="zx-form-control" id="zxRegPassword" type="password" placeholder="至少 6 位，建议含字母和数字" autocomplete="new-password">
+          <span class="zx-form-error" id="zxRegPasswordErr"></span>
+        </div>
+
+        <div class="zx-form-group">
+          <label class="zx-form-label" for="zxRegPassword2">确认密码</label>
+          <input class="zx-form-control" id="zxRegPassword2" type="password" placeholder="请再次输入密码" autocomplete="new-password">
+          <span class="zx-form-error" id="zxRegPassword2Err"></span>
+        </div>
+
+        <div class="zx-form-group">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--zx-text-2);cursor:pointer">
+            <input type="checkbox" id="zxRegAgree">
+            <span>我已阅读并同意《用户协议》与《隐私政策》</span>
+          </label>
+          <span class="zx-form-error" id="zxRegAgreeErr"></span>
+        </div>
+
+        <button class="zx-btn zx-btn-primary zx-btn-block" type="submit" id="zxRegSubmit">注 册</button>
+      </form>
+
+      <p class="zx-auth-footer">已有账号？<a href="/login.html">直接登录</a></p>
+    </div>
+  </main>
+
+  <footer class="zx-footer">
+    <div class="zx-container">
+      <div class="zx-footer-bottom">
+        © 2026 张雪的CSDN · 高级网页设计I 三级项目 · 姓名：张雪 · 学号：XXX
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/zx-common.js"></script>
+  <script src="/js/pages/zx-register.js"></script>
+</body>
+
+</html>
