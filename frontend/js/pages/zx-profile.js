@@ -24,7 +24,12 @@
   /* ---------- 渲染左侧资料 ---------- */
   function zxRenderProfile(user) {
     var name = user.zx_nickname || user.zx_username || '用户';
-    document.getElementById('zxProfileAvatar').textContent = name.slice(0, 1).toUpperCase();
+    var avatarBox = document.getElementById('zxProfileAvatar');
+    if (user.zx_avatar) {
+      avatarBox.innerHTML = '<img class="zx-avatar-img" src="' + user.zx_avatar + '" alt="' + ZX.escape(name) + '">';
+    } else {
+      avatarBox.textContent = name.slice(0, 1).toUpperCase();
+    }
     document.getElementById('zxProfileName').textContent = name;
     document.getElementById('zxProfileBio').textContent = user.zx_bio || '这个人很懒，还没有填写简介';
 
@@ -137,7 +142,7 @@
 
     box.innerHTML = list.map(function (item) {
       return '<article class="zx-article-item">' +
-        '<a class="zx-article-cover ' + ZX.coverClass(item.zx_id) + '" href="/detail.html?id=' + item.zx_id + '">' +
+        '<a class="zx-article-cover ' + ZX.coverClassOf(item, item.zx_id) + '" href="/detail.html?id=' + item.zx_id + '"' + ZX.coverStyle(item) + '>' +
         '<span class="zx-cover-deco"></span>' +
         '<span>' + ZX.escape(item.zx_category_name || '技术') + '</span>' +
         '</a>' +

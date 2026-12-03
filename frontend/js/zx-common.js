@@ -109,6 +109,29 @@
     return 'zx-cover-' + idx;
   }
 
+  // 文章封面样式：有封面图时返回内联 style，否则返回空字符串（回退为渐变）
+  function zxCoverStyle(item) {
+    if (item && item.zx_cover) {
+      return ' style="background-image:linear-gradient(180deg,rgba(0,0,0,0.05),rgba(0,0,0,0.5)),url(\'' +
+        item.zx_cover + '\');background-size:cover;background-position:center"';
+    }
+    return '';
+  }
+
+  function zxCoverClassOf(item, seed) {
+    return zxCoverClass(seed) + (item && item.zx_cover ? ' zx-has-img' : '');
+  }
+
+  // 头像：有头像图时输出图片，否则输出昵称首字母
+  function zxAvatarHtml(user, extraClass) {
+    var name = (user && (user.zx_nickname || user.zx_username)) || 'Z';
+    var cls = 'zx-avatar' + (extraClass ? ' ' + extraClass : '');
+    if (user && user.zx_avatar) {
+      return '<span class="' + cls + '"><img class="zx-avatar-img" src="' + user.zx_avatar + '" alt="' + zxEscape(name) + '"></span>';
+    }
+    return '<span class="' + cls + '">' + zxEscape(name.slice(0, 1).toUpperCase()) + '</span>';
+  }
+
   function zxEscape(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -150,12 +173,11 @@
       return;
     }
 
-    var initial = (user.zx_nickname || user.zx_username || 'Z').slice(0, 1).toUpperCase();
     var adminEntry = user.zx_role === 'admin'
       ? '<a class="zx-nav-link" href="/admin/index.html">管理后台</a>'
       : '';
     box.innerHTML =
-      '<a class="zx-avatar" href="/profile.html" title="' + zxEscape(user.zx_nickname || user.zx_username) + '">' + zxEscape(initial) + '</a>' +
+      '<a class="zx-header-avatar" href="/profile.html" title="' + zxEscape(user.zx_nickname || user.zx_username) + '">' + zxAvatarHtml(user) + '</a>' +
       adminEntry +
       '<button class="zx-btn zx-btn-ghost zx-btn-sm" id="zxLogoutBtn">' + zxIcon('logout') + '退出</button>';
 
@@ -313,7 +335,75 @@
     });
   }
 
-  /* ---------- 10. 需登录页面守卫 ---------- */
+  /* ---------- 11. 左侧导航栏 ---------- */
+  function zxMountSidenav() {
+    var main = document.querySelector('main.zx-main');
+    if (!main) return;
+    var container = main.querySelector('.zx-container');
+    if (!container || container.classList.contains('zx-has-sidenav')) return;
+
+    var path = location.pathname;
+    var user = zxAuthStore.getUser();
+    var inProfile = path.indexOf('profile') > -1;
+
+    function zxNavItem(href, icon, label, active) {
+      return '<a class="zx-sidenav-item' + (active ? ' zx-sidenav-active' : '') + '" href="' + href + '">' +
+        zxIcon(icon) + '<span>' + label + '</span></a>';
+    }
+
+    function zxGroup(title, items) {
+      return '<div class="zx-sidenav-card">' +
+        '<div class="zx-sidenav-title">' + title + '</div>' +
+        items.join('') +
+        '</div>';
+    }
+
+    var contentNav = zxGroup('内容导航', [
+      zxNavItem('/index.html', 'home', '首页', path === '/' || path.indexOf('index') > -1),
+      zxNavItem('/list.html', 'doc', '技术博客', path.indexOf('list') > -1),
+      zxNavItem('/search.html', 'search', '内容搜索', path.indexOf('search') > -1),
+      zxNavItem('/about.html', 'sparkles', '关于本站', path.indexOf('about') > -1)
+    ]);
+
+    var cateNav = zxGroup('热门分类', [
+      zxNavItem('/list.html?category=frontend', 'code', '前端开发', false),
+      zxNavItem('/list.html?category=backend', 'server', '后端开发', false),
+      zxNavItem('/list.html?category=ai', 'brain', '人工智能', false),
+      zxNavItem('/list.html?category=database', 'database', '数据库', false)
+    ]);
+
+    var mineItems = [
+      zxNavItem('/profile.html', 'user', '个人中心', inProfile)
+    ];
+    if (user) {
+      if (user.zx_role === 'admin') {
+        mineItems.push(zxNavItem('/admin/index.html', 'edit', '创作中心', path.indexOf('/admin/') > -1));
+      }
+      mineItems.push(zxNavItem('/profile.html#zxFavCount', 'heart', '我的收藏', false));
+    } else {
+      mineItems.push(zxNavItem('/login.html', 'user', '登录 / 注册', path.indexOf('login') > -1 || path.indexOf('register') > -1));
+    }
+    var mineNav = zxGroup('我的', mineItems);
+
+    var aside = document.createElement('aside');
+    aside.className = 'zx-sidenav';
+    aside.innerHTML = contentNav + cateNav + mineNav +
+      '<div class="zx-sidenav-tip">' +
+      '<strong>张雪的CSDN</strong><br>记录前端、后端与 AI 的技术笔记，持续更新中。' +
+      '</div>';
+
+    // 把原有内容整体包进右侧内容区，再与左侧导航组成两栏网格
+    var content = document.createElement('div');
+    content.className = 'zx-sidenav-content';
+    while (container.firstChild) {
+      content.appendChild(container.firstChild);
+    }
+    container.appendChild(aside);
+    container.appendChild(content);
+    container.classList.add('zx-has-sidenav');
+  }
+
+  /* ---------- 12. 需登录页面守卫 ---------- */
   function zxRequireLogin() {
     if (!zxAuthStore.isLogin()) {
       zxToast('请先登录', 'error');
@@ -325,9 +415,10 @@
     return true;
   }
 
-  /* ---------- 11. 初始化 ---------- */
+  /* ---------- 13. 初始化 ---------- */
   function zxInitCommon() {
     zxRenderHeaderUser();
+    zxMountSidenav();
     zxBindHeaderSearch();
     zxBindScroll();
     zxMarkNav();
@@ -339,7 +430,7 @@
     zxInitCommon();
   }
 
-  /* ---------- 12. 对外暴露 ---------- */
+  /* ---------- 14. 对外暴露 ---------- */
   window.ZX = {
     api: zxRequest,
     auth: zxAuthStore,
@@ -348,6 +439,9 @@
     formatDate: zxFormatDate,
     formatNum: zxFormatNum,
     coverClass: zxCoverClass,
+    coverStyle: zxCoverStyle,
+    coverClassOf: zxCoverClassOf,
+    avatar: zxAvatarHtml,
     escape: zxEscape,
     history: { get: zxGetHistory, add: zxAddHistory, clear: zxClearHistory },
     requireLogin: zxRequireLogin,

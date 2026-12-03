@@ -42,7 +42,7 @@
 
     return '' +
       '<article class="zx-article-item">' +
-      '  <a class="zx-article-cover ' + ZX.coverClass(coverIdx) + '" href="/detail.html?id=' + item.zx_id + '">' +
+      '  <a class="zx-article-cover ' + ZX.coverClassOf(item, coverIdx) + '" href="/detail.html?id=' + item.zx_id + '"' + ZX.coverStyle(item) + '>' +
       '    <span class="zx-cover-deco"></span>' +
       '    <span>' + ZX.escape(item.zx_category_name || '技术') + '</span>' +
       '  </a>' +

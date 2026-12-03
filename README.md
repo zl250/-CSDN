@@ -51,7 +51,11 @@
 │   │   ├── pages/                # 各前台页面脚本
 │   │   ├── admin/                # 后台页面脚本
 │   │   └── lib/echarts.min.js    # 本地 ECharts
-│   ├── images/icons.svg          # 本地 SVG 图标库
+│   ├── images/
+│   │   ├── icons.svg             # 本地 SVG 图标库
+│   │   ├── about-illustration.jpg # 关于页 Hero 插图
+│   │   ├── covers/               # 文章封面（按技术分类，8 张）
+│   │   └── avatars/              # 用户头像（admin / zhangxue）
 │   └── fonts/                    # 字体目录（预留）
 ├── backend/                      # 后端
 │   ├── server.js                 # 服务入口
@@ -97,6 +101,13 @@ node init-db.js
 ```
 
 输出 `数据库初始化完成` 即成功。
+
+如需要把本地图片写入文章封面与用户头像（首次部署建议执行）：
+
+```bash
+cd backend
+node update-images.js
+```
 
 ### 5. 启动服务
 
@@ -150,7 +161,27 @@ node server.js
 - 未配置密钥时自动降级为本地抽取式摘要算法（词频打分 + 句子抽取），保证功能可运行、无需付费额度；
 - 密钥仅保存在后端环境变量中，不暴露给前端。
 
-## 五、JS 效果与动画清单
+## 五、图片素材说明
+
+全部图片均为本地文件，存放于 `frontend/images/`，不依赖任何 CDN。
+
+| 类型 | 所在目录 | 现有文件 | 使用位置 |
+| --- | --- | --- | --- |
+| 文章封面 | `frontend/images/covers/` | frontend / backend / ai / mobile / database / os / security / misc 共 8 张 | 首页轮播、列表卡片、搜索卡片、收藏列表、详情页顶部 |
+| 用户头像 | `frontend/images/avatars/` | admin.jpg、zhangxue.jpg | 页头、个人中心、评论区、后台顶栏 |
+| 页面插图 | `frontend/images/` | about-illustration.jpg | 关于页 Hero 右侧 |
+| 图标 | `frontend/images/icons.svg` | SVG Sprite | 全站图标 |
+
+### 如何替换或新增图片
+
+1. **准备文件**：把图片放进上表对应目录，建议英文小写命名（如 `vue.jpg`），格式 jpg/png，单张建议不超过 500KB。
+2. **文章封面**：后台「文章管理 → 编辑文章 → 封面图路径」填写 `/images/covers/xxx.jpg` 保存即可；留空则自动回退为 CSS 渐变封面。
+3. **批量写入封面/头像**：修改 `backend/update-images.js` 中的 `ZX_COVER_MAP`、`ZX_AVATAR_MAP` 后执行 `node update-images.js`。
+4. **用户头像**：可在数据库中更新 `zx_users.zx_avatar` 字段，或修改 `update-images.js` 后重新执行；未设置时自动显示昵称首字母。
+5. **正文配图**：在后台文章正文里直接插入 `<img src="/images/你的图片.jpg" style="max-width:100%;border-radius:8px">`。
+6. **关于页插图**：直接用同名文件覆盖 `frontend/images/about-illustration.jpg` 即可，无需改代码。
+
+## 六、JS 效果与动画清单
 
 | 编号 | 类型 | 效果 | 位置 | 触发方式 |
 | --- | --- | --- | --- | --- |
@@ -167,13 +198,13 @@ node server.js
 | 11 | 动画 | animation 指示点呼吸 / 骨架屏微光 / Toast 入场 | 首页 / 列表页 | 自动，1.4~1.5s infinite |
 | 12 | 动画 | Canvas 粒子背景（鼠标连线） | 首页轮播区 | requestAnimationFrame |
 
-## 六、提示词记录、接口文档、数据库文档
+## 七、提示词记录、接口文档、数据库文档
 
 - 提示词记录：`24001010727-张雪-prompt.md`
 - 接口文档：`24001010727-张雪-interface.md`
 - 数据库文档：`24001010727-张雪-database.md`
 
-## 七、开发说明
+## 八、开发说明
 
 1. 全站未使用任何 CDN 资源，图片 / 图标 / 字体（SVG Sprite）与 ECharts 均为本地文件。
 2. 未使用 Vue / React / jQuery / Bootstrap 等框架与 UI 库。

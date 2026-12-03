@@ -2011,3 +2011,158 @@ select.zx-form-control {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* ---------- 26. 图片素材（文章封面 / 用户头像 / 页面插图） ---------- */
+.zx-header-avatar {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.zx-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* 文章封面：有图片时以图片为背景，底部加渐变保证分类文字可读 */
+.zx-article-cover.zx-has-img {
+  background-size: cover;
+  background-position: center;
+}
+
+.zx-article-cover.zx-has-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.zx-article-cover > span {
+  position: relative;
+  z-index: 2;
+}
+
+/* 详情页顶部封面 */
+.zx-detail-cover {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  display: block;
+}
+
+/* 关于页 Hero 插图 */
+.zx-about-hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.zx-about-hero-img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .zx-about-hero-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 27. 左侧导航栏（仿 CSDN 布局） ---------- */
+.zx-container.zx-has-sidenav {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.zx-sidenav {
+  position: sticky;
+  top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zx-sidenav-card {
+  background: var(--zx-white);
+  border-radius: 8px;
+  padding: 10px 8px;
+  box-shadow: var(--zx-shadow);
+}
+
+.zx-sidenav-title {
+  padding: 4px 10px 8px;
+  font-size: 12px;
+  color: var(--zx-text-3);
+  letter-spacing: 0.5px;
+}
+
+.zx-sidenav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--zx-text-2);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.zx-sidenav-item .zx-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.zx-sidenav-item:hover {
+  padding-left: 14px;
+  background: var(--zx-red-light);
+  color: var(--zx-red);
+}
+
+.zx-sidenav-item.zx-sidenav-active {
+  background: var(--zx-red-light);
+  color: var(--zx-red);
+  font-weight: 600;
+}
+
+.zx-sidenav-tip {
+  padding: 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fff3ee, #ffe6dc);
+  color: #8a5a45;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.zx-sidenav-tip strong {
+  color: var(--zx-red-dark);
+}
+
+.zx-sidenav-content {
+  min-width: 0;
+}
+
+@media (max-width: 1240px) {
+  .zx-container.zx-has-sidenav {
+    grid-template-columns: 1fr;
+  }
+
+  .zx-sidenav {
+    display: none;
+  }
+}
+

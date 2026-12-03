@@ -54,7 +54,7 @@
 
     return '' +
       '<article class="zx-article-item">' +
-      '  <a class="zx-article-cover ' + ZX.coverClass(coverIdx) + '" href="/detail.html?id=' + item.zx_id + '">' +
+      '  <a class="zx-article-cover ' + ZX.coverClassOf(item, coverIdx) + '" href="/detail.html?id=' + item.zx_id + '"' + ZX.coverStyle(item) + '>' +
       '    <span class="zx-cover-deco"></span>' +
       '    <span>' + ZX.escape(item.zx_category_name || '技术') + '</span>' +
       '  </a>' +
@@ -147,7 +147,11 @@
     ];
 
     track.innerHTML = slides.map(function (item, i) {
-      return '<div class="zx-banner-slide" style="background:' + gradients[i % gradients.length] + '">' +
+      // 有封面图时用“深色蒙层 + 封面图”，否则回退为纯渐变
+      var bg = item.zx_cover
+        ? 'linear-gradient(110deg, rgba(10,12,16,0.88), rgba(10,12,16,0.45)), url(' + item.zx_cover + ') center/cover'
+        : gradients[i % gradients.length];
+      return '<div class="zx-banner-slide" style="background:' + bg + '">' +
         '<span class="zx-banner-tag">' + ZX.icon('fire') + ' 编辑推荐</span>' +
         '<h2 class="zx-banner-title">' + ZX.escape(item.zx_title) + '</h2>' +
         '<p class="zx-banner-desc">' + ZX.escape(item.zx_summary || '') + '</p>' +

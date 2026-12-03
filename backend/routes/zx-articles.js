@@ -214,7 +214,7 @@ router.get('/admin/detail/:id', zxAdminAuth, async (req, res) => {
 // POST /api/articles/admin/add
 router.post('/admin/add', zxAdminAuth, async (req, res) => {
   try {
-    const { zx_title, zx_summary, zx_content, zx_category_id, zx_tags, zx_status, zx_is_top } = req.body;
+    const { zx_title, zx_summary, zx_content, zx_category_id, zx_tags, zx_status, zx_is_top, zx_cover } = req.body;
     const zx_author_id = req.zxUser.zx_id;
 
     if (!zx_title || !zx_content) {
@@ -222,9 +222,9 @@ router.post('/admin/add', zxAdminAuth, async (req, res) => {
     }
 
     const [result] = await zxPool.query(
-      `INSERT INTO zx_articles (zx_title, zx_summary, zx_content, zx_category_id, zx_author_id, zx_tags, zx_status, zx_is_top)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [zx_title, zx_summary || '', zx_content, zx_category_id || null, zx_author_id, zx_tags || '', zx_status || 'published', zx_is_top || 0]
+      `INSERT INTO zx_articles (zx_title, zx_summary, zx_content, zx_cover, zx_category_id, zx_author_id, zx_tags, zx_status, zx_is_top)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [zx_title, zx_summary || '', zx_content, zx_cover || null, zx_category_id || null, zx_author_id, zx_tags || '', zx_status || 'published', zx_is_top || 0]
     );
 
     res.zxSuccess({ zx_id: result.insertId }, '新增成功');
@@ -237,11 +237,11 @@ router.post('/admin/add', zxAdminAuth, async (req, res) => {
 // PUT /api/articles/admin/:id
 router.put('/admin/:id', zxAdminAuth, async (req, res) => {
   try {
-    const { zx_title, zx_summary, zx_content, zx_category_id, zx_tags, zx_status, zx_is_top } = req.body;
+    const { zx_title, zx_summary, zx_content, zx_category_id, zx_tags, zx_status, zx_is_top, zx_cover } = req.body;
     await zxPool.query(
-      `UPDATE zx_articles SET zx_title=?, zx_summary=?, zx_content=?, zx_category_id=?, zx_tags=?, zx_status=?, zx_is_top=?
+      `UPDATE zx_articles SET zx_title=?, zx_summary=?, zx_content=?, zx_cover=?, zx_category_id=?, zx_tags=?, zx_status=?, zx_is_top=?
        WHERE zx_id=?`,
-      [zx_title, zx_summary, zx_content, zx_category_id, zx_tags, zx_status, zx_is_top, req.params.id]
+      [zx_title, zx_summary, zx_content, zx_cover || null, zx_category_id, zx_tags, zx_status, zx_is_top, req.params.id]
     );
     res.zxSuccess(null, '修改成功');
   } catch (error) {

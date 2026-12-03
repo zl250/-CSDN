@@ -34,7 +34,10 @@
       document.title = article.zx_title + ' - 张雪的CSDN';
       document.getElementById('zxDetailTitle').textContent = article.zx_title;
       document.getElementById('zxDetailCrumb').textContent = article.zx_category_name || '文章详情';
-      document.getElementById('zxDetailBody').innerHTML = article.zx_content;
+      var coverHtml = article.zx_cover
+        ? '<img class="zx-detail-cover" src="' + article.zx_cover + '" alt="' + ZX.escape(article.zx_title) + '">'
+        : '';
+      document.getElementById('zxDetailBody').innerHTML = coverHtml + article.zx_content;
 
       var author = article.zx_author_name || article.zx_author_username || '张雪';
       document.getElementById('zxDetailAuthor').textContent = author;
@@ -150,8 +153,13 @@
   /* ---------- 评论区 ---------- */
   function zxInitCommentAvatar() {
     var user = ZX.auth.getUser();
-    var name = user ? (user.zx_nickname || user.zx_username) : '游';
-    document.getElementById('zxCommentAvatar').textContent = name.slice(0, 1).toUpperCase();
+    var box = document.getElementById('zxCommentAvatar');
+    if (user && user.zx_avatar) {
+      box.innerHTML = '<img class="zx-avatar-img" src="' + user.zx_avatar + '" alt="我的头像">';
+    } else {
+      var name = user ? (user.zx_nickname || user.zx_username) : '游';
+      box.textContent = name.slice(0, 1).toUpperCase();
+    }
   }
 
   async function zxLoadComments(articleId) {
@@ -169,7 +177,7 @@
       box.innerHTML = data.list.map(function (item) {
         var name = item.zx_nickname || item.zx_username || '匿名用户';
         return '<div class="zx-comment-item">' +
-          '<span class="zx-avatar zx-avatar-sm">' + ZX.escape(name.slice(0, 1).toUpperCase()) + '</span>' +
+          ZX.avatar(item, 'zx-avatar-sm') +
           '<div class="zx-comment-main">' +
           '<div class="zx-comment-head">' +
           '<span class="zx-comment-name">' + ZX.escape(name) + '</span>' +

@@ -102,6 +102,8 @@
       '</div>' +
       '<div class="zx-form-group"><label class="zx-form-label">标签（英文逗号分隔）</label>' +
       '  <input class="zx-form-control" id="zxFormTags" type="text" value="' + ZX.escape(a.zx_tags || '') + '" placeholder="如：JavaScript,ES6"></div>' +
+      '<div class="zx-form-group"><label class="zx-form-label">封面图路径</label>' +
+      '  <input class="zx-form-control" id="zxFormCover" type="text" value="' + ZX.escape(a.zx_cover || '') + '" placeholder="如：/images/covers/frontend.jpg，留空则使用渐变封面"></div>' +
       '<div class="zx-form-group"><label class="zx-form-label">摘要</label>' +
       '  <textarea class="zx-form-control" id="zxFormSummary" rows="2" maxlength="500" placeholder="用于列表页展示">' + ZX.escape(a.zx_summary || '') + '</textarea></div>' +
       '<div class="zx-form-group"><label class="zx-form-label">正文（支持 HTML）<span style="color:#fc5531">*</span></label>' +
@@ -116,6 +118,7 @@
       zx_category_id: Number(mask.querySelector('#zxFormCategory').value) || null,
       zx_status: mask.querySelector('#zxFormStatus').value,
       zx_tags: mask.querySelector('#zxFormTags').value.trim(),
+      zx_cover: mask.querySelector('#zxFormCover').value.trim(),
       zx_summary: mask.querySelector('#zxFormSummary').value.trim(),
       zx_content: mask.querySelector('#zxFormContent').value.trim(),
       zx_is_top: mask.querySelector('#zxFormTop').checked ? 1 : 0

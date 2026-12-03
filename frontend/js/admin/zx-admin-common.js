@@ -32,7 +32,7 @@
     if (!box) return;
     var name = user.zx_nickname || user.zx_username;
     box.innerHTML =
-      '<span class="zx-avatar zx-avatar-sm">' + ZX.escape(name.slice(0, 1).toUpperCase()) + '</span>' +
+      ZX.avatar(user, 'zx-avatar-sm') +
       '<span>' + ZX.escape(name) + '（管理员）</span>' +
       '<button class="zx-btn zx-btn-ghost zx-btn-sm" id="zxAdminLogout">' + ZX.icon('logout') + '退出</button>';
     document.getElementById('zxAdminLogout').addEventListener('click', function () {
