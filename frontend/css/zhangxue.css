@@ -2088,7 +2088,7 @@ select.zx-form-control {
 
 .zx-sidenav {
   position: sticky;
-  top: 160px;
+  top: 124px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2752,13 +2752,67 @@ select.zx-form-control {
   border-bottom: 1px solid var(--zx-border);
 }
 
+.zx-channel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
 .zx-channel-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  gap: 10px;
+  height: 52px;
+  padding-right: 44px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.zx-channel-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.zx-channel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--zx-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: var(--zx-text-2);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zx-channel-arrow[hidden] {
+  display: none;
+}
+
+.zx-channel-arrow:hover {
+  color: var(--zx-red);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.zx-channel-arrow .zx-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.zx-channel-arrow-left {
+  left: -8px;
+}
+
+.zx-channel-arrow-right {
+  right: -8px;
 }
 
 .zx-channel-pill {
@@ -2794,8 +2848,11 @@ select.zx-form-control {
 
 @media (max-width: 640px) {
   .zx-channel-inner {
-    padding-top: 8px;
-    padding-bottom: 8px;
+    height: 46px;
+  }
+
+  .zx-channel-arrow {
+    display: none;
   }
 }
 

@@ -539,9 +539,37 @@
 
     var bar = document.createElement('nav');
     bar.className = 'zx-channel-bar';
-    bar.innerHTML = '<div class="zx-container zx-channel-inner">' + pills +
-      '<span class="zx-channel-divider"></span>' + tagPills + '</div>';
+    bar.innerHTML =
+      '<div class="zx-container zx-channel-wrap">' +
+      '<button class="zx-channel-arrow zx-channel-arrow-left" type="button" aria-label="向左查看更多频道" hidden>' +
+      zxIcon('arrow-left') + '</button>' +
+      '<div class="zx-channel-inner" id="zxChannelInner">' + pills +
+      '<span class="zx-channel-divider"></span>' + tagPills + '</div>' +
+      '<button class="zx-channel-arrow zx-channel-arrow-right" type="button" aria-label="向右查看更多频道">' +
+      zxIcon('arrow-right') + '</button>' +
+      '</div>';
     header.parentNode.insertBefore(bar, header.nextSibling);
+
+    // 单行横向滚动：箭头按钮翻页，滚到两端时对应箭头隐藏
+    var scroller = bar.querySelector('#zxChannelInner');
+    var leftBtn = bar.querySelector('.zx-channel-arrow-left');
+    var rightBtn = bar.querySelector('.zx-channel-arrow-right');
+
+    function zxSyncArrows() {
+      var max = scroller.scrollWidth - scroller.clientWidth;
+      leftBtn.hidden = scroller.scrollLeft <= 4;
+      rightBtn.hidden = max <= 4 || scroller.scrollLeft >= max - 4;
+    }
+
+    leftBtn.addEventListener('click', function () {
+      scroller.scrollBy({ left: -260, behavior: 'smooth' });
+    });
+    rightBtn.addEventListener('click', function () {
+      scroller.scrollBy({ left: 260, behavior: 'smooth' });
+    });
+    scroller.addEventListener('scroll', zxSyncArrows);
+    window.addEventListener('resize', zxSyncArrows);
+    zxSyncArrows();
   }
 
   /* ---------- 14. 左侧导航栏 ---------- */
