@@ -326,6 +326,23 @@
     });
   }
 
+  /* ---------- 技术资讯（两列快讯） ---------- */
+  async function zxLoadNews() {
+    var box = document.getElementById('zxNewsGrid');
+    if (!box) return;
+    try {
+      var data = await ZX.api('/articles/list?page=1&size=6&sort=new');
+      box.innerHTML = data.list.map(function (item) {
+        return '<a class="zx-news-item" href="/detail.html?id=' + item.zx_id + '" title="' + ZX.escape(item.zx_title) + '">' +
+          '<span class="zx-news-dot"></span>' +
+          '<span class="zx-news-title">' + ZX.escape(item.zx_title) + '</span>' +
+          '</a>';
+      }).join('');
+    } catch (e) {
+      box.innerHTML = '<p class="zx-sub-empty">资讯加载失败</p>';
+    }
+  }
+
   /* ---------- 初始化 ---------- */
   async function zxInitHome() {
     zxBindTabs();
@@ -336,6 +353,7 @@
     zxLoadArticles('new');
     zxLoadHot();
     zxLoadBanner();
+    zxLoadNews();
   }
 
   if (document.readyState === 'loading') {
