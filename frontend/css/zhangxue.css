@@ -2088,7 +2088,7 @@ select.zx-form-control {
 
 .zx-sidenav {
   position: sticky;
-  top: 80px;
+  top: 124px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2740,6 +2740,67 @@ select.zx-form-control {
 
   .zx-member-stats {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- 29. 频道标签栏（仿 CSDN 频道条） ---------- */
+.zx-channel-bar {
+  position: sticky;
+  top: 60px;
+  z-index: 95;
+  background: var(--zx-white);
+  border-bottom: 1px solid var(--zx-border);
+}
+
+.zx-channel-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.zx-channel-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.zx-channel-pill {
+  flex: none;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: #f4f5f7;
+  color: var(--zx-text-2);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.zx-channel-pill:hover {
+  background: #e9ebef;
+  color: var(--zx-text);
+}
+
+.zx-channel-pill.zx-active {
+  background: #1f2329;
+  color: #fff;
+  font-weight: 600;
+}
+
+.zx-channel-divider {
+  flex: none;
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--zx-border);
+}
+
+@media (max-width: 640px) {
+  .zx-channel-inner {
+    height: 46px;
+    padding: 0 12px;
   }
 }
 

@@ -136,6 +136,7 @@ router.get('/search', async (req, res) => {
     const [[countResult]] = await zxPool.query(`SELECT COUNT(*) as total FROM zx_articles a ${whereClause}`, params);
     const [articles] = await zxPool.query(
       `SELECT a.zx_id, a.zx_title, a.zx_summary, a.zx_tags, a.zx_views, a.zx_created_at,
+              a.zx_cover, a.zx_category_id,
               c.zx_name as zx_category_name, u.zx_nickname as zx_author_name
        FROM zx_articles a
        LEFT JOIN zx_categories c ON a.zx_category_id = c.zx_id

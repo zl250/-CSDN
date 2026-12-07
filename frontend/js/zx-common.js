@@ -495,7 +495,56 @@
     }
   };
 
-  /* ---------- 13. 左侧导航栏 ---------- */
+  /* ---------- 13. 频道标签栏 ---------- */
+  var ZX_CHANNEL_CATS = [
+    { slug: '', name: '全部' },
+    { slug: 'frontend', name: '前端开发' },
+    { slug: 'backend', name: '后端开发' },
+    { slug: 'ai', name: '人工智能' },
+    { slug: 'mobile', name: '移动开发' },
+    { slug: 'database', name: '数据库' },
+    { slug: 'os', name: '操作系统' },
+    { slug: 'security', name: '网络安全' },
+    { slug: 'misc', name: '技术杂谈' }
+  ];
+
+  var ZX_CHANNEL_TAGS = ['JavaScript', 'Java', 'Python', 'C++', 'HTML5', 'CSS3', 'Node.js', 'MySQL', 'Canvas', 'Git'];
+
+  function zxMountChannelBar() {
+    var header = document.querySelector('.zx-header');
+    if (!header || document.querySelector('.zx-channel-bar')) return;
+    var path = location.pathname;
+    if (path.indexOf('login') > -1 || path.indexOf('register') > -1) return;
+
+    var params = new URLSearchParams(location.search);
+    var currentCat = params.get('category') || '';
+    var currentKw = params.get('kw') || '';
+    var isIndex = path === '/' || path.indexOf('index') > -1;
+    var isList = path.indexOf('list') > -1;
+    var isSearch = path.indexOf('search') > -1;
+
+    var pills = ZX_CHANNEL_CATS.map(function (item) {
+      var active = item.slug === ''
+        ? (isIndex || (isList && !currentCat))
+        : (isList && currentCat === item.slug);
+      var href = item.slug ? '/list.html?category=' + item.slug : '/index.html';
+      return '<a class="zx-channel-pill' + (active ? ' zx-active' : '') + '" href="' + href + '">' + item.name + '</a>';
+    }).join('');
+
+    var tagPills = ZX_CHANNEL_TAGS.map(function (tag) {
+      var active = isSearch && currentKw === tag;
+      return '<a class="zx-channel-pill' + (active ? ' zx-active' : '') + '" href="/search.html?kw=' +
+        encodeURIComponent(tag) + '">' + tag + '</a>';
+    }).join('');
+
+    var bar = document.createElement('nav');
+    bar.className = 'zx-channel-bar';
+    bar.innerHTML = '<div class="zx-container zx-channel-inner">' + pills +
+      '<span class="zx-channel-divider"></span>' + tagPills + '</div>';
+    header.parentNode.insertBefore(bar, header.nextSibling);
+  }
+
+  /* ---------- 14. 左侧导航栏 ---------- */
   function zxMountSidenav() {
     var main = document.querySelector('main.zx-main');
     if (!main) return;
@@ -584,7 +633,7 @@
     }
   }
 
-  /* ---------- 14. 需登录页面守卫 ---------- */
+  /* ---------- 15. 需登录页面守卫 ---------- */
   function zxRequireLogin() {
     if (!zxAuthStore.isLogin()) {
       zxToast('请先登录', 'error');
@@ -596,9 +645,10 @@
     return true;
   }
 
-  /* ---------- 15. 初始化 ---------- */
+  /* ---------- 16. 初始化 ---------- */
   function zxInitCommon() {
     zxRenderHeaderUser();
+    zxMountChannelBar();
     zxMountSidenav();
     zxBindHeaderSearch();
     zxBindScroll();
@@ -611,7 +661,7 @@
     zxInitCommon();
   }
 
-  /* ---------- 16. 对外暴露 ---------- */
+  /* ---------- 17. 对外暴露 ---------- */
   window.ZX = {
     api: zxRequest,
     auth: zxAuthStore,
