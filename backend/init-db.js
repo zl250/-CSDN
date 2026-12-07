@@ -163,7 +163,11 @@ async function zxInitDatabase() {
       ['Git 工作流最佳实践', 'Git 不仅是版本控制工具，更是团队协作的基石。本文介绍主流工作流和 commit 规范。', '<h2>Git 基础</h2><p>git init、git add、git commit、git push、git pull...</p><h2>Commit Message 规范</h2><p>feat、fix、docs、style、refactor、chore 前缀，让提交历史一目了然。</p><h2>分支管理策略</h2><p>Git Flow、GitHub Flow、Trunk-Based Development...</p><h2>实战案例</h2><p>多人协作的完整流程：从 feature 分支到 PR 合并。</p>', 2, 1, 'Git,版本控制,协作', 1420, 'published', 0],
       ['Canvas 粒子动画效果实现', '用 Canvas + requestAnimationFrame 实现炫酷的粒子动画背景。', '<h2>Canvas 基础</h2><p>getContext("2d")、绘图 API、离屏 Canvas...</p><h2>粒子系统设计</h2><p>粒子类、运动逻辑、碰撞检测、边界处理...</p><h2>鼠标交互效果</h2><p>监听 mousemove，粒子跟随鼠标聚合...</p><h2>性能优化技巧</h2><p>requestAnimationFrame、脏矩形、Web Worker...</p>', 1, 2, 'Canvas,动画,前端效果', 3890, 'published', 0],
       ['使用 fetch 实现前后端数据交互', 'fetch API 是现代浏览器的标准网络请求方式。本文讲解封装和鉴权。', '<h2>fetch 基础用法</h2><p>GET、POST、请求头、JSON Body...</p><h2>错误处理陷阱</h2><p>fetch 默认不抛出 HTTP 错误，需要手动检查 response.ok。</p><h2>统一请求封装</h2><p>async/await + 请求拦截器 + 响应拦截器。</p><h2>跨域与鉴权</h2><p>后端 CORS 配置、Bearer Token 传递、401 统一跳转。</p>', 1, 1, 'fetch,AJAX,前后端交互', 1780, 'published', 0],
-      ['个人博客从 0 到 1 完整搭建指南', '从技术选型到部署上线，一篇文章带你走完搭建个人博客的完整流程。', '<h2>技术选型</h2><p>前端：HTML+CSS+原生JS 足够轻量<br>后端：Node.js Express + MySQL<br>部署：本地开发 + 线上云服务器</p><h2>核心功能设计</h2><p>文章系统、分类标签、评论功能、用户系统...</p><h2>数据库设计</h2><p>users、articles、categories、comments 四表结构。</p><h2>部署上线</h2><p>GitHub + 云服务器 + Nginx 反向代理。</p><h2>运营建议</h2><p>持续写作、SEO 优化、社区互动。</p>', 2, 2, '博客,建站,全栈', 6780, 'published', 1]
+      ['个人博客从 0 到 1 完整搭建指南', '从技术选型到部署上线，一篇文章带你走完搭建个人博客的完整流程。', '<h2>技术选型</h2><p>前端：HTML+CSS+原生JS 足够轻量<br>后端：Node.js Express + MySQL<br>部署：本地开发 + 线上云服务器</p><h2>核心功能设计</h2><p>文章系统、分类标签、评论功能、用户系统...</p><h2>数据库设计</h2><p>users、articles、categories、comments 四表结构。</p><h2>部署上线</h2><p>GitHub + 云服务器 + Nginx 反向代理。</p><h2>运营建议</h2><p>持续写作、SEO 优化、社区互动。</p>', 2, 2, '博客,建站,全栈', 6780, 'published', 1],
+      ['Flutter 跨平台开发入门：一套代码跑双端', 'Flutter 用 Dart 语言和自绘引擎实现高性能跨平台开发。本文从环境搭建讲到第一个可交互页面。', '<h2>为什么选择 Flutter</h2><p>一套代码同时构建 Android、iOS、Web 与桌面应用，自绘引擎保证多端 UI 一致，热重载让开发效率大幅提升。</p><h2>环境搭建</h2><p>安装 Flutter SDK，配置 Android Studio 与模拟器，运行 flutter doctor 检查环境完整性。</p><h2>第一个页面</h2><p>用 MaterialApp 与 Scaffold 搭建页面骨架，通过 StatefulWidget 管理状态，配合 ListView 渲染列表。</p><h2>布局与适配</h2><p>Row、Column、Stack 组合布局，MediaQuery 获取屏幕尺寸，实现不同分辨率下的自适应。</p><h2>总结</h2><p>Flutter 适合快速验证产品原型，也适合中小团队低成本覆盖多端。</p>', 4, 2, 'Flutter,Dart,跨平台', 1260, 'published', 0],
+      ['Linux 常用命令速查与进程管理实战', '把日常开发中最常用的 Linux 命令整理成速查表，并深入讲解进程查看、信号与后台任务管理。', '<h2>文件与目录</h2><p>ls -al、cd、cp -r、mv、rm -rf、find、du -sh，配合通配符与管道完成批量操作。</p><h2>文本处理三剑客</h2><p>grep 精准匹配、sed 流式替换、awk 按列统计，三者组合能解决大多数日志分析需求。</p><h2>进程管理</h2><p>ps aux 查看全量进程，top 实时监控资源，kill -9 强制结束，nohup 让任务在退出终端后继续运行。</p><h2>权限与端口</h2><p>chmod 修改读写执行权限，chown 调整归属，ss -lntp 定位端口占用。</p><h2>实战建议</h2><p>把高频命令写成 alias 或脚本，能显著减少重复输入。</p>', 6, 1, 'Linux,命令行,进程管理', 1580, 'published', 0],
+      ['XSS 与 CSRF 防御：前端开发者必知的安全实践', '跨站脚本与跨站请求伪造是最常见的两类 Web 漏洞。本文用可复现的例子讲清原理与防御方案。', '<h2>XSS 的原理</h2><p>攻击者把恶意脚本注入页面，用户浏览器执行后窃取 Cookie 或篡改页面内容。分为存储型、反射型与 DOM 型三类。</p><h2>XSS 防御</h2><p>输出时对用户内容做 HTML 转义，配合 Content-Security-Policy 限制脚本来源，Cookie 设置 HttpOnly 避免被脚本读取。</p><h2>CSRF 的原理</h2><p>攻击者诱导已登录用户访问恶意页面，借用户身份向目标站点发起请求，完成转账、改密等操作。</p><h2>CSRF 防御</h2><p>使用 CSRF Token 校验请求来源，敏感操作要求二次确认，SameSite Cookie 阻断跨站携带凭证。</p><h2>总结</h2><p>安全不是一次性工作，输入校验、输出转义、最小权限应贯穿开发全过程。</p>', 7, 1, 'XSS,CSRF,Web安全', 1890, 'published', 0],
+      ['程序员如何高效阅读源码：从入口到核心链路', '面对几十万行的开源项目，硬着头皮通读往往半途而废。本文分享一套可复用的源码阅读方法。', '<h2>先跑起来</h2><p>克隆项目、安装依赖、跑通示例，观察实际输入输出，建立对项目行为的直觉。</p><h2>找到入口</h2><p>从 package.json 的 main、启动命令或示例代码入手，顺着调用链向下追，而不是从文件目录开始逐行读。</p><h2>画出主干</h2><p>只关注核心链路上的关键函数，用注释或思维导图记录调用关系，暂时跳过工具函数与边界处理。</p><h2>带着问题读</h2><p>围绕一个具体问题（比如路由如何匹配、请求如何鉴权）去读，比漫无目的浏览效率高得多。</p><h2>输出倒逼输入</h2><p>把理解写成笔记或画成时序图，讲不清楚的地方就是还没读懂的地方。</p>', 8, 2, '源码阅读,学习方法,工程实践', 980, 'published', 0]
     ];
     for (const art of articles) {
       await connection.query(
@@ -173,6 +177,13 @@ async function zxInitDatabase() {
       );
     }
     console.log('  ✓ 文章数据 (' + articles.length + ' 篇)');
+
+    // 按分类绑定封面图（/images/covers/<slug>.jpg）
+    await connection.query(
+      `UPDATE zx_articles a JOIN zx_categories c ON a.zx_category_id = c.zx_id
+       SET a.zx_cover = CONCAT('/images/covers/', c.zx_slug, '.jpg')`
+    );
+    console.log('  ✓ 文章封面绑定');
 
     // 评论
     const comments = [

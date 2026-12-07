@@ -2886,7 +2886,7 @@ select.zx-form-control {
   align-items: center;
   gap: 10px;
   min-width: 0;
-  padding: 11px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--zx-border);
   color: var(--zx-text-2);
   font-size: 14px;
@@ -2902,17 +2902,24 @@ select.zx-form-control {
   color: var(--zx-red);
 }
 
-.zx-news-dot {
+.zx-news-thumb {
   flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: #c6cad1;
-  transition: background 0.2s ease;
+  width: 56px;
+  height: 42px;
+  border-radius: 4px;
+  background-color: #eceef2;
+  background-position: center;
+  background-size: cover;
 }
 
-.zx-news-item:hover .zx-news-dot {
-  background: var(--zx-red);
+.zx-news-all {
+  justify-content: center;
+  color: var(--zx-text-3);
+  font-size: 13px;
+}
+
+.zx-news-all-text {
+  transition: color 0.2s ease;
 }
 
 .zx-news-title {
