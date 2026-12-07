@@ -2088,7 +2088,7 @@ select.zx-form-control {
 
 .zx-sidenav {
   position: sticky;
-  top: 124px;
+  top: 160px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2754,16 +2754,11 @@ select.zx-form-control {
 
 .zx-channel-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  height: 52px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-
-.zx-channel-inner::-webkit-scrollbar {
-  display: none;
+  gap: 8px 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .zx-channel-pill {
@@ -2799,8 +2794,8 @@ select.zx-form-control {
 
 @media (max-width: 640px) {
   .zx-channel-inner {
-    height: 46px;
-    padding: 0 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 }
 
