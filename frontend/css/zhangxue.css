@@ -2857,6 +2857,13 @@ select.zx-form-control {
 }
 
 /* ---------- 30. 技术资讯（两列快讯） ---------- */
+.zx-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
 .zx-news-more {
   font-size: 12px;
   color: var(--zx-text-3);

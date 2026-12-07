@@ -56,15 +56,33 @@
 
       <!-- 主布局：左内容 + 右侧栏 -->
       <div class="zx-layout">
-        <section class="zx-card">
-          <!-- Tab 选项卡（JS 效果） -->
-          <div class="zx-tabs" id="zxHomeTabs">
-            <button class="zx-tab zx-active" data-sort="new">最新发布</button>
-            <button class="zx-tab" data-sort="hot">热门阅读</button>
-            <button class="zx-tab" data-sort="top">编辑推荐</button>
-          </div>
-          <div class="zx-article-list" id="zxHomeList"></div>
-        </section>
+        <div class="zx-main-col">
+          <!-- 技术资讯：两列快讯（JS 渲染） -->
+          <section class="zx-card zx-news-card">
+            <div class="zx-card-head">
+              <h3 class="zx-card-title">技术资讯</h3>
+              <a class="zx-news-more" href="/list.html">更多 ›</a>
+            </div>
+            <div class="zx-news-grid" id="zxNewsGrid">
+              <div class="zx-skeleton">
+                <div class="zx-skeleton-lines">
+                  <div class="zx-skeleton-line"></div>
+                  <div class="zx-skeleton-line zx-w60"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="zx-card">
+            <!-- Tab 选项卡（JS 效果） -->
+            <div class="zx-tabs" id="zxHomeTabs">
+              <button class="zx-tab zx-active" data-sort="new">最新发布</button>
+              <button class="zx-tab" data-sort="hot">热门阅读</button>
+              <button class="zx-tab" data-sort="top">编辑推荐</button>
+            </div>
+            <div class="zx-article-list" id="zxHomeList"></div>
+          </section>
+        </div>
 
         <aside class="zx-side">
           <!-- 热门文章 -->
@@ -86,22 +104,6 @@
           </div>
         </aside>
       </div>
-
-      <!-- 技术资讯：两列快讯（JS 渲染） -->
-      <section class="zx-card zx-news-card zx-mt-20">
-        <div class="zx-card-head">
-          <h3 class="zx-card-title">技术资讯</h3>
-          <a class="zx-news-more" href="/list.html">更多 ›</a>
-        </div>
-        <div class="zx-news-grid" id="zxNewsGrid">
-          <div class="zx-skeleton">
-            <div class="zx-skeleton-lines">
-              <div class="zx-skeleton-line"></div>
-              <div class="zx-skeleton-line zx-w60"></div>
-            </div>
-          </div>
-        </div>
-      </section>
 
     </div>
   </main>
