@@ -32,6 +32,9 @@
 │   ├── profile.html        # 个人中心
 │   ├── search.html         # 搜索页
 │   ├── about.html          # 关于页
+│   ├── subscribe.html      # 订阅中心
+│   ├── follow.html         # 我的关注
+│   ├── member.html         # 会员中心
 │   ├── admin/              # 后台管理页面
 │   │   ├── index.html      # 后台首页/仪表盘
 │   │   ├── articles.html   # 文章管理

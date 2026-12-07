@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- 姓名：张雪  学号：24001010727  日期：2026-12-03  页面：会员中心 -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="张雪的CSDN会员中心 - 等级成长值与每日签到">
+  <title>会员中心 - 张雪的CSDN</title>
+  <link rel="stylesheet" href="/css/zhangxue.css">
+</head>
+
+<body>
+  <header class="zx-header" id="zxHeader">
+    <div class="zx-container zx-header-inner">
+      <a class="zx-logo" href="/index.html">
+        <span class="zx-logo-badge">ZX</span>
+        <span>张雪的CSDN</span>
+      </a>
+      <nav class="zx-nav">
+        <a class="zx-nav-link" href="/index.html">首页</a>
+        <a class="zx-nav-link" href="/list.html">技术专栏</a>
+        <a class="zx-nav-link" href="/about.html">关于</a>
+      </nav>
+      <div class="zx-header-search">
+        <input class="zx-search-input" id="zxHeaderSearchInput" type="text" placeholder="搜索文章 / 标签" autocomplete="off">
+        <button class="zx-search-btn" id="zxHeaderSearchBtn" aria-label="搜索">
+          <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-search"></use></svg>
+        </button>
+        <div class="zx-search-suggest" id="zxSearchSuggest"></div>
+      </div>
+      <div class="zx-header-actions" id="zxHeaderActions"></div>
+    </div>
+  </header>
+
+  <main class="zx-main">
+    <div class="zx-container">
+      <nav class="zx-breadcrumb">
+        <a href="/index.html">首页</a>
+        <span class="zx-breadcrumb-sep">/</span>
+        <span>会员中心</span>
+      </nav>
+
+      <section class="zx-card zx-mb-20">
+        <div class="zx-member-hero">
+          <div class="zx-member-user">
+            <div id="zxMemberAvatar"></div>
+            <div>
+              <div class="zx-member-name" id="zxMemberName">游客</div>
+              <div class="zx-member-sub" id="zxMemberSub">登录后可累计成长值并解锁等级权益</div>
+            </div>
+          </div>
+          <div class="zx-member-level">
+            <span class="zx-level-badge" id="zxLevelBadge">Lv.1</span>
+            <button class="zx-btn zx-btn-sm zx-btn-primary" id="zxMemberLoginBtn" hidden>去登录</button>
+          </div>
+        </div>
+
+        <div class="zx-member-progress-wrap">
+          <div class="zx-member-progress-head">
+            <span>成长值 <strong id="zxGrowthValue">0</strong></span>
+            <span id="zxNextTip">距离 Lv.2 还需 50 成长值</span>
+          </div>
+          <div class="zx-member-progress">
+            <div class="zx-member-progress-bar" id="zxProgressBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="zx-member-stats">
+          <div class="zx-member-stat">
+            <strong id="zxStatHistory">0</strong>
+            <span>浏览文章</span>
+          </div>
+          <div class="zx-member-stat">
+            <strong id="zxStatFav">0</strong>
+            <span>我的收藏</span>
+          </div>
+          <div class="zx-member-stat">
+            <strong id="zxStatFollow">0</strong>
+            <span>关注作者</span>
+          </div>
+          <div class="zx-member-stat">
+            <strong id="zxStatSub">0</strong>
+            <span>订阅分类</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="zx-card zx-mb-20">
+        <div class="zx-card-head">
+          <h3 class="zx-card-title">每日签到</h3>
+          <span class="zx-member-sign-days">连续签到 <strong id="zxSignDays">0</strong> 天</span>
+        </div>
+        <div class="zx-card-body zx-sign-body">
+          <div>
+            <p class="zx-sign-desc">每天签到可增加 10 点成长值，连续签到不清零会持续累计天数。</p>
+            <p class="zx-sign-hint" id="zxSignHint">成长值 = 浏览×2 + 收藏×5 + 关注×3 + 订阅×2 + 签到天数×10</p>
+          </div>
+          <button class="zx-btn zx-btn-primary" id="zxSignBtn">签到 +10</button>
+        </div>
+      </section>
+
+      <section class="zx-card">
+        <div class="zx-card-head">
+          <h3 class="zx-card-title">会员权益</h3>
+          <span class="zx-member-sign-days">共 5 项</span>
+        </div>
+        <div class="zx-card-body">
+          <div class="zx-benefit-grid" id="zxBenefitGrid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="zx-footer">
+    <div class="zx-container">
+      <div class="zx-footer-inner">
+        <div class="zx-footer-brand">
+          <a class="zx-logo" href="/index.html">
+            <span class="zx-logo-badge">ZX</span>
+            <span>张雪的CSDN</span>
+          </a>
+          <p>专注于前端开发、后端工程与人工智能技术分享的原创技术博客。所有内容均为学习实践产出。</p>
+        </div>
+        <div class="zx-footer-links">
+          <div class="zx-footer-col">
+            <h4>导航</h4>
+            <a href="/index.html">首页</a>
+            <a href="/list.html">技术专栏</a>
+            <a href="/search.html">搜索</a>
+          </div>
+          <div class="zx-footer-col">
+            <h4>账号</h4>
+            <a href="/login.html">登录</a>
+            <a href="/register.html">注册</a>
+            <a href="/profile.html">个人中心</a>
+          </div>
+          <div class="zx-footer-col">
+            <h4>其他</h4>
+            <a href="/about.html">关于本站</a>
+            <a href="/admin/index.html">管理后台</a>
+          </div>
+        </div>
+      </div>
+      <div class="zx-footer-bottom">
+        © 2026 张雪的CSDN · 高级网页设计I 三级项目 · 姓名：张雪 · 学号：24001010727<br>
+        本项目为课程实践作品，采用 HTML5 + CSS3 + 原生 JavaScript + Node.js + MySQL 实现
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/zx-common.js"></script>
+  <script src="/js/pages/zx-member.js"></script>
+</body>
+
+</html>

@@ -421,7 +421,81 @@
     }
   }
 
-  /* ---------- 12. 左侧导航栏 ---------- */
+  /* ---------- 12. 订阅与关注（localStorage） ---------- */
+  var ZX_SUB_KEY = 'zx_subscriptions';
+  var ZX_FOLLOW_KEY = 'zx_follows';
+
+  function zxReadJSON(key, fallback) {
+    try {
+      var value = JSON.parse(localStorage.getItem(key));
+      return value == null ? fallback : value;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  var zxSubscribe = {
+    list: function () {
+      return zxReadJSON(ZX_SUB_KEY, []);
+    },
+    has: function (slug) {
+      return zxSubscribe.list().some(function (it) { return it.zx_slug === slug; });
+    },
+    // 返回 true 表示本次操作后为“已订阅”，false 表示已取消
+    toggle: function (item) {
+      var arr = zxSubscribe.list();
+      var idx = -1;
+      arr.forEach(function (it, i) {
+        if (it.zx_slug === item.zx_slug) idx = i;
+      });
+      if (idx > -1) {
+        arr.splice(idx, 1);
+      } else {
+        arr.push({ zx_slug: item.zx_slug, zx_name: item.zx_name });
+      }
+      localStorage.setItem(ZX_SUB_KEY, JSON.stringify(arr));
+      return idx === -1;
+    },
+    count: function () {
+      return zxSubscribe.list().length;
+    }
+  };
+
+  var zxFollow = {
+    list: function () {
+      return zxReadJSON(ZX_FOLLOW_KEY, []);
+    },
+    has: function (id) {
+      return zxFollow.list().some(function (it) { return Number(it.zx_id) === Number(id); });
+    },
+    toggle: function (user) {
+      var arr = zxFollow.list();
+      var idx = -1;
+      arr.forEach(function (it, i) {
+        if (Number(it.zx_id) === Number(user.zx_id)) idx = i;
+      });
+      if (idx > -1) {
+        arr.splice(idx, 1);
+      } else {
+        arr.push({
+          zx_id: user.zx_id,
+          zx_nickname: user.zx_nickname,
+          zx_username: user.zx_username,
+          zx_avatar: user.zx_avatar || ''
+        });
+      }
+      localStorage.setItem(ZX_FOLLOW_KEY, JSON.stringify(arr));
+      return idx === -1;
+    },
+    clear: function () {
+      localStorage.removeItem(ZX_FOLLOW_KEY);
+    },
+    count: function () {
+      return zxFollow.list().length;
+    }
+  };
+
+  /* ---------- 13. 左侧导航栏 ---------- */
   function zxMountSidenav() {
     var main = document.querySelector('main.zx-main');
     if (!main) return;
@@ -471,16 +545,11 @@
     }
     var mineNav = zxGroup('我的', mineItems);
 
-    function zxSoonItem(icon, label) {
-      return '<a href="javascript:;" class="zx-sidenav-item" data-zx-soon="' + label + '">' +
-        zxIcon(icon) + '<span>' + label + '</span></a>';
-    }
-
     var serviceNav = zxGroup('服务', [
-      zxSoonItem('fire', '订阅'),
-      zxSoonItem('users', '关注'),
+      zxNavItem('/subscribe.html', 'fire', '订阅', path.indexOf('subscribe') > -1),
+      zxNavItem('/follow.html', 'users', '关注', path.indexOf('follow') > -1),
       '<button class="zx-sidenav-item zx-sidenav-btn" id="zxHistoryBtn">' + zxIcon('clock') + '<span>浏览历史</span></button>',
-      zxSoonItem('heart', '会员中心')
+      zxNavItem('/member.html', 'heart', '会员中心', path.indexOf('member') > -1)
     ]);
 
     var contactCard =
@@ -509,20 +578,13 @@
     container.appendChild(content);
     container.classList.add('zx-has-sidenav');
 
-    // 未开发功能给出明确提示，避免出现死链接
-    aside.querySelectorAll('[data-zx-soon]').forEach(function (el) {
-      el.addEventListener('click', function (e) {
-        e.preventDefault();
-        zxToast(el.getAttribute('data-zx-soon') + '功能开发中，敬请期待', 'info');
-      });
-    });
     var historyBtn = aside.querySelector('#zxHistoryBtn');
     if (historyBtn) {
       historyBtn.addEventListener('click', zxOpenHistory);
     }
   }
 
-  /* ---------- 12. 需登录页面守卫 ---------- */
+  /* ---------- 14. 需登录页面守卫 ---------- */
   function zxRequireLogin() {
     if (!zxAuthStore.isLogin()) {
       zxToast('请先登录', 'error');
@@ -534,7 +596,7 @@
     return true;
   }
 
-  /* ---------- 13. 初始化 ---------- */
+  /* ---------- 15. 初始化 ---------- */
   function zxInitCommon() {
     zxRenderHeaderUser();
     zxMountSidenav();
@@ -549,7 +611,7 @@
     zxInitCommon();
   }
 
-  /* ---------- 14. 对外暴露 ---------- */
+  /* ---------- 16. 对外暴露 ---------- */
   window.ZX = {
     api: zxRequest,
     auth: zxAuthStore,
@@ -562,8 +624,10 @@
     coverClassOf: zxCoverClassOf,
     avatar: zxAvatarHtml,
     history: zxHistory,
+    subscribe: zxSubscribe,
+    follow: zxFollow,
     escape: zxEscape,
-    history: { get: zxGetHistory, add: zxAddHistory, clear: zxClearHistory },
+    searchHistory: { get: zxGetHistory, add: zxAddHistory, clear: zxClearHistory },
     requireLogin: zxRequireLogin,
     renderHeaderUser: zxRenderHeaderUser
   };

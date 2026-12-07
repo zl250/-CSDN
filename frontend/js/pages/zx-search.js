@@ -115,7 +115,7 @@
 
   /* ---------- 搜索历史（本地存储） ---------- */
   function zxRenderHistory() {
-    var list = ZX.history.get();
+    var list = ZX.searchHistory.get();
     var box = document.getElementById('zxHistoryList');
     var card = document.getElementById('zxHistoryCard');
 
@@ -158,7 +158,7 @@
     document.getElementById('zxHeaderSearchInput').value = zxSearchState.kw;
 
     document.getElementById('zxClearHistory').addEventListener('click', function () {
-      ZX.history.clear();
+      ZX.searchHistory.clear();
       zxRenderHistory();
       ZX.toast('搜索历史已清空', 'success');
     });

@@ -58,6 +58,26 @@ router.get('/list', async (req, res) => {
   }
 });
 
+// ==================== 前台 - 作者列表（关注页） ====================
+// GET /api/articles/authors
+router.get('/authors', async (req, res) => {
+  try {
+    const [authors] = await zxPool.query(
+      `SELECT u.zx_id, u.zx_username, u.zx_nickname, u.zx_avatar, u.zx_bio, u.zx_role,
+              COUNT(a.zx_id) AS zx_article_count,
+              COALESCE(SUM(a.zx_views), 0) AS zx_views
+       FROM zx_users u
+       LEFT JOIN zx_articles a ON a.zx_author_id = u.zx_id AND a.zx_status = 'published'
+       GROUP BY u.zx_id, u.zx_username, u.zx_nickname, u.zx_avatar, u.zx_bio, u.zx_role
+       ORDER BY zx_article_count DESC, u.zx_id ASC`
+    );
+    res.zxSuccess(authors);
+  } catch (error) {
+    console.error('作者列表错误:', error);
+    res.zxError(error.message);
+  }
+});
+
 // ==================== 前台 - 文章详情 ====================
 // GET /api/articles/detail/:id
 router.get('/detail/:id', async (req, res) => {
