@@ -626,7 +626,7 @@
       zxNavItem('/subscribe.html', 'fire', '订阅', path.indexOf('subscribe') > -1),
       zxNavItem('/follow.html', 'users', '关注', path.indexOf('follow') > -1),
       '<button class="zx-sidenav-item zx-sidenav-btn" id="zxHistoryBtn">' + zxIcon('clock') + '<span>浏览历史</span></button>',
-      zxNavItem('/member.html', 'heart', '会员中心', path.indexOf('member') > -1)
+      zxNavItem('/member.html', 'crown', '会员中心', path.indexOf('member') > -1)
     ]);
 
     var contactCard =
