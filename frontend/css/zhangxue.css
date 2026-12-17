@@ -976,10 +976,117 @@ button {
   color: #fff;
 }
 
-.zx-ai-text {
+/* AI 对话助手 */
+.zx-ai-chat {
+  padding-bottom: 14px;
+}
+
+.zx-ai-provider {
+  font-size: 11px;
+  font-weight: 400;
+  color: #8a9bb8;
+}
+
+.zx-ai-msgs {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px 10px;
+}
+
+.zx-ai-msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.zx-ai-msg-user {
+  flex-direction: row-reverse;
+}
+
+.zx-ai-avatar {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #6f8cf0, #9a6ff0);
+}
+
+.zx-ai-msg-user .zx-ai-avatar {
+  background: linear-gradient(135deg, #fc5531, #ff8a5c);
+}
+
+.zx-ai-bubble {
+  max-width: 78%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e3e9f6;
   font-size: 13px;
+  line-height: 1.75;
   color: var(--zx-text-2);
-  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.zx-ai-msg-user .zx-ai-bubble {
+  background: #3a5ccc;
+  border-color: #3a5ccc;
+  color: #fff;
+}
+
+.zx-ai-asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.zx-ai-chip {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid #d8e2f8;
+  background: #fff;
+  color: #3a5ccc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zx-ai-chip:hover {
+  background: #3a5ccc;
+  border-color: #3a5ccc;
+  color: #fff;
+}
+
+.zx-ai-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.zx-ai-input {
+  flex: 1;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--zx-border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zx-ai-input:focus {
+  border-color: #3a5ccc;
+  box-shadow: 0 0 0 2px rgba(58, 92, 204, 0.12);
 }
 
 .zx-ai-loading {

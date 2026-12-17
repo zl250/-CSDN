@@ -63,15 +63,27 @@
             </div>
           </div>
 
-          <!-- AI 摘要 -->
-          <div class="zx-ai-card" id="zxAiCard">
+          <!-- AI 对话助手 -->
+          <div class="zx-ai-card zx-ai-chat" id="zxAiCard">
             <div class="zx-ai-card-head">
               <svg class="zx-icon" aria-hidden="true"><use href="/images/icons.svg#icon-sparkles"></use></svg>
-              <span>AI 智能摘要</span>
+              <span>AI 助手</span>
               <span class="zx-ai-badge">大模型</span>
-              <button class="zx-btn zx-btn-sm zx-btn-ghost" id="zxAiBtn" style="margin-left:auto">生成摘要</button>
+              <span class="zx-ai-provider" id="zxAiProvider"></span>
+              <button class="zx-btn zx-btn-sm zx-btn-ghost" id="zxAiReset" style="margin-left:auto">重新对话</button>
             </div>
-            <div class="zx-ai-text" id="zxAiText">点击「生成摘要」，由大模型能力自动提炼本文核心要点，帮助快速阅读。</div>
+            <div class="zx-ai-msgs" id="zxAiMsgs"></div>
+            <div class="zx-ai-asks" id="zxAiAsks">
+              <button class="zx-ai-chip" data-q="这篇文章讲了什么？">这篇文章讲了什么</button>
+              <button class="zx-ai-chip" data-q="总结一下核心要点">总结核心要点</button>
+              <button class="zx-ai-chip" data-q="这个技术有什么优缺点？">技术优缺点</button>
+              <button class="zx-ai-chip" data-q="给出一个可以上手的实践步骤">上手实践步骤</button>
+            </div>
+            <div class="zx-ai-input-row">
+              <input class="zx-ai-input" id="zxAiInput" type="text" maxlength="500"
+                placeholder="就本文内容提问，例如：这个方案适合什么场景？" autocomplete="off">
+              <button class="zx-btn zx-btn-primary zx-btn-sm" id="zxAiSend">发送</button>
+            </div>
           </div>
 
           <div class="zx-detail-body" id="zxDetailBody">

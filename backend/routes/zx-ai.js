@@ -120,6 +120,145 @@ async function zxCallLLM(title, content) {
   }
 }
 
+/* ---------- 本地检索式回答（未配置密钥时降级） ---------- */
+function zxLocalAnswer(title, content, question) {
+  var text = zxStripHtml(content);
+  if (!text) {
+    return '当前未配置大模型密钥，暂时无法自由对话。请在环境变量中配置 ZX_LLM_API_KEY 后重试。';
+  }
+
+  // 总结类问题
+  if (/总结|摘要|概括|讲了什么|主要内容|核心|要点/.test(question)) {
+    return zxLocalSummary(title, content);
+  }
+
+  // 关键词检索：把问题拆成关键词，在原文里找包含关键词的句子
+  var keywords = String(question)
+    .replace(/[，。？！,.?!：:；;、（）()\s]+/g, ' ')
+    .split(' ')
+    .map(function (w) { return w.trim(); })
+    .filter(function (w) { return w.length >= 2; })
+    .slice(0, 8);
+
+  var sentences = text.split(/(?<=[。！？!?；;])/).map(function (s) { return s.trim(); }).filter(Boolean);
+  var hits = sentences.filter(function (s) {
+    return keywords.some(function (kw) { return s.indexOf(kw) > -1; });
+  }).slice(0, 3);
+
+  if (hits.length) {
+    return '（本地检索模式：未配置大模型密钥，返回原文中与问题最相关的内容）\n' + hits.join('\n');
+  }
+  return '文章中没有找到与「' + question + '」直接相关的内容。配置 ZX_LLM_API_KEY 后可开启智能问答，按你的问题自由作答。';
+}
+
+/* ---------- 清理模型输出里的 Markdown 标记 ---------- */
+function zxCleanReply(text) {
+  return String(text || '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+/* ---------- 调用真实大模型（多轮对话） ---------- */
+async function zxChatLLM(options) {
+  var apiKey = process.env.ZX_LLM_API_KEY;
+  var baseUrl = process.env.ZX_LLM_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1';
+  var model = process.env.ZX_LLM_MODEL || 'qwen-plus';
+
+  if (!apiKey) return null;
+
+  var system = '你是「张雪的CSDN」技术博客网站内置的 AI 助手，精通前端、后端、数据库与 Web 开发。' +
+    '请用简洁、专业的中文回答，条理清晰；不要输出 Markdown 标记（不要使用 ** 和 #）。';
+
+  if (options.title || options.content) {
+    var plain = zxStripHtml(options.content).slice(0, 3000);
+    system += '\n\n下面是用户当前正在阅读的文章，回答时请优先结合文章内容：\n【标题】' +
+      (options.title || '未命名') + '\n【正文】' + plain +
+      '\n\n如果问题与本文无关，也可以按你自己的知识正常回答。';
+  }
+
+  var messages = [{ role: 'system', content: system }];
+  var history = Array.isArray(options.history) ? options.history.slice(-10) : [];
+  history.forEach(function (item) {
+    if (!item) return;
+    var role = item.role === 'assistant' ? 'assistant' : 'user';
+    var text = String(item.content || '').slice(0, 1000).trim();
+    if (text) messages.push({ role: role, content: text });
+  });
+  messages.push({ role: 'user', content: options.question });
+
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function () { controller.abort(); }, 30000);
+
+  try {
+    var response = await fetch(baseUrl + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey
+      },
+      body: JSON.stringify({
+        model: model,
+        messages: messages,
+        temperature: 0.6,
+        max_tokens: 600
+      }),
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error('大模型接口返回状态码 ' + response.status);
+    }
+    var data = await response.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!reply) throw new Error('大模型返回内容为空');
+    return { reply: zxCleanReply(reply), provider: model };
+  } catch (err) {
+    console.warn('大模型对话失败，降级为本地检索：', err.message);
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+// ==================== POST /api/ai/chat ====================
+router.post('/chat', async (req, res) => {
+  try {
+    var question = String(req.body.zx_question || '').trim();
+    if (!question) {
+      return zxFail(res, '请输入你的问题', 400);
+    }
+    if (question.length > 500) {
+      return zxFail(res, '问题太长啦，请控制在 500 字以内', 400);
+    }
+
+    var title = String(req.body.zx_title || '').trim();
+    var content = String(req.body.zx_content || '').trim();
+    var history = Array.isArray(req.body.zx_history) ? req.body.zx_history : [];
+
+    var result = await zxChatLLM({
+      title: title,
+      content: content,
+      question: question,
+      history: history
+    });
+    if (result) {
+      return zxOk(res, result, '回答成功');
+    }
+
+    // 降级：本地检索式回答
+    zxOk(res, {
+      reply: zxLocalAnswer(title, content, question),
+      provider: '本地检索算法'
+    }, '回答成功');
+  } catch (error) {
+    console.error('AI 对话错误:', error);
+    zxFail(res, '回答失败：' + error.message);
+  }
+});
+
 // ==================== POST /api/ai/summary ====================
 router.post('/summary', async (req, res) => {
   try {

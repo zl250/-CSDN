@@ -78,6 +78,7 @@
       zxLoadHot();
       zxInitCommentAvatar();
       zxRefreshFavBtn();
+      zxAiGreet();
     } catch (e) {
       document.getElementById('zxDetailBody').innerHTML = '<div class="zx-empty">加载失败：' + ZX.escape(e.message) + '</div>';
     }
@@ -238,60 +239,148 @@
     });
   }
 
-  /* ---------- AI 摘要（LLM 调用） ---------- */
-  function zxBindAiSummary() {
-    var btn = document.getElementById('zxAiBtn');
-    var textBox = document.getElementById('zxAiText');
+  /* ---------- AI 对话助手（LLM 多轮对话） ---------- */
+  var zxAiState = {
+    history: [],
+    busy: false
+  };
 
-    btn.addEventListener('click', async function () {
-      if (!zxDetailState.article) {
-        ZX.toast('文章尚未加载完成', 'error');
-        return;
-      }
+  // 往对话区追加一条消息，返回气泡元素
+  function zxAiAppend(role, text) {
+    var box = document.getElementById('zxAiMsgs');
+    var row = document.createElement('div');
+    row.className = 'zx-ai-msg zx-ai-msg-' + role;
 
-      btn.disabled = true;
-      btn.textContent = '生成中...';
-      textBox.innerHTML = '<span class="zx-ai-loading">' +
-        '<span class="zx-ai-dot"></span><span class="zx-ai-dot"></span><span class="zx-ai-dot"></span>' +
-        ' 大模型正在阅读全文并提炼要点...</span>';
+    var avatar = document.createElement('span');
+    avatar.className = 'zx-ai-avatar';
+    avatar.textContent = role === 'user' ? '我' : 'AI';
 
-      try {
-        var result = await ZX.api('/ai/summary', {
-          method: 'POST',
-          body: {
-            zx_article_id: zxDetailState.id,
-            zx_title: zxDetailState.article.zx_title,
-            zx_content: zxDetailState.article.zx_content
-          }
-        });
-        // 逐字打字机效果展示
-        var full = result.summary || '暂无摘要';
-        textBox.textContent = '';
-        var i = 0;
-        var timer = setInterval(function () {
-          textBox.textContent = full.slice(0, i);
-          i += 2;
-          if (i > full.length) {
-            textBox.textContent = full;
-            clearInterval(timer);
-          }
-        }, 16);
-        if (result.provider) {
-          ZX.toast('摘要生成成功（' + result.provider + '）', 'success');
+    var bubble = document.createElement('span');
+    bubble.className = 'zx-ai-bubble';
+    bubble.textContent = text || '';
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    box.appendChild(row);
+    box.scrollTop = box.scrollHeight;
+    return bubble;
+  }
+
+  // 问候语（文章加载完成后调用）
+  function zxAiGreet() {
+    var article = zxDetailState.article;
+    if (!article) return;
+    zxAiAppend('ai', '你好，我是 AI 助手，已经读完了《' + article.zx_title +
+      '》。你可以就这篇文章问我任何问题，也可以直接点上方的快捷问题。');
+  }
+
+  // 发送问题
+  async function zxAiSend(question) {
+    if (zxAiState.busy) return;
+    question = String(question || '').trim();
+    if (!question) {
+      ZX.toast('请输入你的问题', 'error');
+      return;
+    }
+    if (!zxDetailState.article) {
+      ZX.toast('文章还在加载，请稍候', 'error');
+      return;
+    }
+
+    var input = document.getElementById('zxAiInput');
+    var sendBtn = document.getElementById('zxAiSend');
+    input.value = '';
+    zxAiState.busy = true;
+    sendBtn.disabled = true;
+
+    zxAiAppend('user', question);
+    var bubble = zxAiAppend('ai', '');
+    bubble.innerHTML = '<span class="zx-ai-loading">' +
+      '<span class="zx-ai-dot"></span><span class="zx-ai-dot"></span><span class="zx-ai-dot"></span>' +
+      ' 正在思考...</span>';
+
+    try {
+      var result = await ZX.api('/ai/chat', {
+        method: 'POST',
+        body: {
+          zx_title: zxDetailState.article.zx_title,
+          zx_content: zxDetailState.article.zx_content,
+          zx_question: question,
+          zx_history: zxAiState.history
         }
-      } catch (e) {
-        textBox.textContent = '摘要生成失败：' + e.message;
-        ZX.toast('摘要生成失败', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '重新生成';
+      });
+
+      var full = result.reply || '（暂无回答）';
+      zxAiState.history.push({ role: 'user', content: question });
+      zxAiState.history.push({ role: 'assistant', content: full });
+      if (zxAiState.history.length > 20) {
+        zxAiState.history = zxAiState.history.slice(-20);
       }
+      if (result.provider) {
+        document.getElementById('zxAiProvider').textContent = result.provider;
+      }
+
+      // 逐字打字机效果
+      bubble.textContent = '';
+      var i = 0;
+      var timer = setInterval(function () {
+        bubble.textContent = full.slice(0, i);
+        i += 2;
+        var box = document.getElementById('zxAiMsgs');
+        box.scrollTop = box.scrollHeight;
+        if (i > full.length) {
+          bubble.textContent = full;
+          clearInterval(timer);
+        }
+      }, 16);
+    } catch (e) {
+      bubble.textContent = '回答失败：' + e.message;
+    } finally {
+      zxAiState.busy = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  function zxBindAiChat() {
+    var input = document.getElementById('zxAiInput');
+    var sendBtn = document.getElementById('zxAiSend');
+    var asks = document.getElementById('zxAiAsks');
+    var resetBtn = document.getElementById('zxAiReset');
+
+    sendBtn.addEventListener('click', function () {
+      zxAiSend(input.value);
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        zxAiSend(input.value);
+      }
+    });
+
+    // 快捷问题
+    asks.addEventListener('click', function (e) {
+      var btn = e.target.closest('.zx-ai-chip');
+      if (btn) {
+        zxAiSend(btn.dataset.q);
+      }
+    });
+
+    // 重新对话
+    resetBtn.addEventListener('click', function () {
+      if (zxAiState.busy) return;
+      zxAiState.history = [];
+      document.getElementById('zxAiMsgs').innerHTML = '';
+      document.getElementById('zxAiProvider').textContent = '';
+      zxAiGreet();
+      ZX.toast('已开始新的对话', 'success');
     });
   }
 
   function zxInitDetail() {
     zxBindComment();
-    zxBindAiSummary();
+    zxBindAiChat();
     zxBindFavorite();
     zxLoadDetail();
   }
