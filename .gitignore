@@ -37,3 +37,6 @@ build/
 
 # Uploads
 uploads/
+
+# Screenshots
+.screenshots/
